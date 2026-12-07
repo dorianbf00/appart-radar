@@ -1,5 +1,45 @@
 [
  {
+  "url": "https://www.inli.fr/location-appartement-paris-75020/PRV-056216",
+  "titre": "Appartement 65m² à louer à PARIS (75020) | In'li",
+  "loyer": 1617.0,
+  "surface": 65.0,
+  "pieces": 2,
+  "chambres": 1,
+  "cp": "75020",
+  "loc": [
+   48.859357,
+   2.408048
+  ],
+  "photos": [
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056216/4214-FO-Photos%20-%20PARIS%2061IGH-Giralda-Vitruve-Paris-61-118-ok-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056216/4214-FO-Photos%20-%20PARIS%2061IMGP9073-compressed.JPG",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20251606/A.IMGP1515-compressed.JPG",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056205/Capture%20d%E2%80%99%C3%A9cran%202023-08-02%20170712-compressed.jpg"
+  ],
+  "description": "Location appartement 65m² à prix maîtrisé à PARIS (75020). Loyer : 1 617€ CC. Parking disponible, Gardien, Ascenseur. Réservé salariés secteur privé. Visite virtuelle & candidature en ligne.",
+  "id": "site:https://www.inli.fr/location-appartement-paris-75020/PRV-056216",
+  "source": "in'li",
+  "etage": 2,
+  "proche": {
+   "nom": "Gambetta",
+   "km": 0.94
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "T2 de 65 m² (assez grand pour un bureau ou une 2e chambre ?)",
+    "117 € au-dessus du budget",
+    "à 950 m de Gambetta, un peu hors secteur"
+   ],
+   "atouts": [
+    "25 €/m², bien sous les prix du quartier",
+    "grand : 65 m²"
+   ]
+  },
+  "vu": "2026-12-07T18:20:08+00:00"
+ },
+ {
   "id": "orpi:1510439",
   "source": "Orpi Agence immobilière Paris 17 Orpi Nouallet",
   "url": "https://www.orpi.com/annonce-location-appartement-t2-paris-11-75011-73d4befd-66eb-49e9-9be4-b9f592088e9b/",
@@ -105,7 +145,8 @@
     "25 €/m², bien sous les prix du quartier"
    ]
   },
-  "vu": "2026-12-07T16:41:39+00:00"
+  "vu": "2026-12-07T16:41:39+00:00",
+  "parti": "2026-12-07T18:20:08+00:00"
  },
  {
   "url": "https://www.inli.fr/location-appartement-paris-75019/PRV-060605",
@@ -145,7 +186,8 @@
     "grand : 55 m²"
    ]
   },
-  "vu": "2026-12-07T16:41:39+00:00"
+  "vu": "2026-12-07T16:41:39+00:00",
+  "parti": "2026-12-07T18:20:08+00:00"
  },
  {
   "url": "https://www.dome-immobilier.fr/location/1-paris/12-paris-12eme-arrondissement/appartement/t2/1554-m-michel-bizot/",
