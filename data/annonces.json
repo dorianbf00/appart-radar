@@ -1,5 +1,51 @@
 [
  {
+  "id": "bienici:dauchez-38923",
+  "source": "Bien'ici",
+  "url": "https://www.bienici.com/annonce/dauchez-38923",
+  "titre": "Appartement 2 pièces 75020",
+  "loyer": 1491,
+  "charges": 90,
+  "surface": 55.6,
+  "pieces": 2,
+  "chambres": 1,
+  "etage": 5,
+  "ascenseur": true,
+  "meuble": false,
+  "balcon": null,
+  "dpe": "D",
+  "honoraires": 729.92,
+  "particulier": false,
+  "cp": "75020",
+  "secteur": "Télégraphe - Pelleport - Saint-Fargeau",
+  "proche": {
+   "nom": "Gambetta",
+   "km": 1.18
+  },
+  "loc": [
+   48.873265074693,
+   2.4085698995660536
+  ],
+  "photos": [
+   "https://file.bienici.com/photo/dauchez_38923-7-20261119112259.png",
+   "https://file.bienici.com/photo/dauchez_38923-5-20261119111954.png",
+   "https://file.bienici.com/photo/dauchez_38923-6-20261119112000.jpg"
+  ],
+  "description": "BOULEVARD MORTIER, appartement de 2 pièces situé au 5ème étage avec ascenseur, composé d'une entrée, séjour, cuisine, chambre, salle de bains et de WC séparés. Une cave et un emplacement de parking complètent ce bien. Chauffage individuel électrique.   (Si bail code civil, conditions exclues des champs d'application de la loi du 6 juillet 1989).  Zone soumise à l'encadrement des loyers:  - loyer de base : 1401€ HC  - loyer de référence majoré : 1401.12€.  “Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques http://www.georisques.gouv.fr”.",
+  "publie": "2026-12-07T18:37:59.094Z",
+  "pepite": {
+   "ecarts": [
+    "T2 de 56 m² (assez grand pour un bureau ou une 2e chambre ?)",
+    "à 1200 m de Gambetta, un peu hors secteur"
+   ],
+   "atouts": [
+    "27 €/m², bien sous les prix du quartier",
+    "grand : 56 m²"
+   ]
+  },
+  "vu": "2026-12-07T20:39:36+00:00"
+ },
+ {
   "url": "https://www.inli.fr/location-appartement-paris-75020/PRV-056216",
   "titre": "Appartement 65m² à louer à PARIS (75020) | In'li",
   "loyer": 1617.0,
