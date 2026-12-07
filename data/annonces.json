@@ -1,5 +1,49 @@
 [
  {
+  "id": "bienici:ag922145-561512789",
+  "source": "Bien'ici",
+  "url": "https://www.bienici.com/annonce/ag922145-561512789",
+  "titre": "À LOUER – APPARTEMENT 3 PIÈCES – PARIS 20ÈME – BOULEVARD DAVOUT",
+  "loyer": 1413.11,
+  "charges": 95,
+  "surface": 48,
+  "pieces": 3,
+  "chambres": 2,
+  "etage": 4,
+  "ascenseur": null,
+  "meuble": false,
+  "balcon": null,
+  "dpe": "D",
+  "honoraires": 733.2,
+  "particulier": false,
+  "cp": "75020",
+  "secteur": "Saint-Blaise",
+  "proche": {
+   "nom": "Gambetta",
+   "km": 1.05
+  },
+  "loc": [
+   48.85846968501512,
+   2.408934419677781
+  ],
+  "photos": [
+   "https://file.bienici.com/photo/ag922145-561512789_photos.ubiflow.net_922145_561512789_photos_1.jpg_INSOON_EB_5512801818_20261120165126",
+   "https://file.bienici.com/photo/ag922145-561512789_photos.ubiflow.net_922145_561512789_photos_2.jpg_INSOON_EB_5512801818_20261120165126",
+   "https://file.bienici.com/photo/ag922145-561512789_photos.ubiflow.net_922145_561512789_photos_3.jpg_INSOON_EB_5512801818_20261120165126",
+   "https://file.bienici.com/photo/ag922145-561512789_photos.ubiflow.net_922145_561512789_photos_4.jpg_INSOON_EB_5512801818_20261120165126",
+   "https://file.bienici.com/photo/ag922145-561512789_photos.ubiflow.net_922145_561512789_photos_5.jpg_INSOON_EB_5512801818_20261120165126",
+   "https://file.bienici.com/photo/ag922145-561512789_photos.ubiflow.net_922145_561512789_photos_6.jpg_INSOON_EB_5512801818_20261120165126",
+   "https://file.bienici.com/photo/ag922145-561512789_photos.ubiflow.net_922145_561512789_photos_7.jpg_INSOON_EB_5512801818_20261120165126",
+   "https://file.bienici.com/photo/ag922145-561512789_photos.ubiflow.net_922145_561512789_photos_8.jpg_INSOON_EB_5512801818_20261120165126",
+   "https://file.bienici.com/photo/ag922145-561512789_photos.ubiflow.net_922145_561512789_photos_9.jpg_INSOON_EB_5512801818_20261120165126",
+   "https://file.bienici.com/photo/ag922145-561512789_photos.ubiflow.net_922145_561512789_photos_10.jpg_INSOON_EB_5512801818_20261120165126",
+   "https://file.bienici.com/photo/ag922145-561512789_photos.ubiflow.net_922145_561512789_photos_11.jpg_INSOON_EB_5512801818_20261120165126"
+  ],
+  "description": "Situé Boulevard Davout, dans le 20ème arrondissement de Paris, au sein d'un environnement agréable et dynamique, un appartement de trois pièces à louer.\n\nSitué au 4ème étage, cet appartement bénéficie d'un emplacement privilégié dans un quartier vivant, offrant un cadre de vie agréable au quotidien.\n\nLe logement profite d'une situation idéale, à proximité de nombreux commerces de quartier, supermarchés, boulangeries, pharmacies, restaurants et services de proximité. Le secteur bénéficie également d'une excellente desserte en transports en commun, avec les lignes 3 et 9 du métro ainsi que le tramway T3b à proximité, facilitant les déplacements vers les différents quartiers de Paris.\n\nLes établissements scolaires, espaces verts et diverses infrastructures du quartier viennent compléter les atouts de cet emplacement.\n\nUn appartement idéal pour profiter d'un environnement résidentiel tout en bénéficiant des nombreux avantages de la vie parisienne.\n\nPrise de rendez-vous uniquement par mail ou via le formulaire de contact de l'annonce.\n\nÀ voir rapidement !\n\nInformations financières :\n\nLoyer charges comprises : 1 413,11 € / mois (dont 95 € de charges)\nDépôt de garantie : 1 318,11 €\nHonoraires de commercialisation : 733,20 € TTC (dont 146,83 € TTC pour l'état des lieux)\n\nConditions :\n\n- CDI hors période d'essai\n- Revenus 3 fois supérieurs au loyer\n- Pas de garants (sauf pour les étudiants non boursiers)\n\nPhotos non contractuelles.\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : https://www.georisques.gouv.fr.",
+  "publie": "2026-11-20T16:37:42.377Z",
+  "vu": "2026-12-07T21:36:44+00:00"
+ },
+ {
   "id": "bienici:dauchez-38923",
   "source": "Bien'ici",
   "url": "https://www.bienici.com/annonce/dauchez-38923",
@@ -35,8 +79,7 @@
   "publie": "2026-12-07T18:37:59.094Z",
   "pepite": {
    "ecarts": [
-    "T2 de 56 m² (assez grand pour un bureau ou une 2e chambre ?)",
-    "à 1200 m de Gambetta, un peu hors secteur"
+    "T2 de 56 m² (assez grand pour un bureau ou une 2e chambre ?)"
    ],
    "atouts": [
     "27 €/m², bien sous les prix du quartier",
@@ -75,8 +118,7 @@
   "pepite": {
    "ecarts": [
     "T2 de 65 m² (assez grand pour un bureau ou une 2e chambre ?)",
-    "117 € au-dessus du budget",
-    "à 950 m de Gambetta, un peu hors secteur"
+    "117 € au-dessus du budget"
    ],
    "atouts": [
     "25 €/m², bien sous les prix du quartier",
@@ -144,8 +186,7 @@
   "incomplet": false,
   "pepite": {
    "ecarts": [
-    "T2 de 52 m² (assez grand pour un bureau ou une 2e chambre ?)",
-    "à 950 m de Gambetta, un peu hors secteur"
+    "T2 de 52 m² (assez grand pour un bureau ou une 2e chambre ?)"
    ],
    "atouts": [
     "27 €/m², bien sous les prix du quartier"
