@@ -64,7 +64,7 @@ def orpi(arrondissements):
             "chambres": int(ch.group(1)) if ch else None, "etage": etage,
             "meuble": True if "Meublé" in tags and "Non meublé" not in tags else (False if "Non meublé" in tags else None),
             "cp": cp.group(0) if cp else None, "loc": (it.get("latitude"), it.get("longitude")) if it.get("latitude") else None,
-            "photos": (it.get("images") or [])[:6], "description": (it.get("longAd") or "")[:1200],
+            "photos": (it.get("images") or [])[:6], "description": (it.get("longAd") or "")[:3000],
             "texte": f"{it.get('longAd') or ''} {tags}",
         })
     return out
@@ -198,11 +198,11 @@ def lire_fiche(url, html):
     lat = re.search(r'"?lat(?:itude)?"?\s*[:=]\s*"?(48\.\d{3,})', html)
     lon = re.search(r'"?(?:lng|lon|longitude)"?\s*[:=]\s*"?(2\.\d{3,})', html)
     photos = [meta(html, "og:image")] + re.findall(r'(?:src|data-src|href)="(https?://[^"]+\.(?:jpe?g|webp)(?:\?[^"]*)?)"', html, re.I)
-    photos = [p for p in dict.fromkeys(photos) if p and not re.search(r"logo|icon|favicon|avatar|picto|banner|sprite", p, re.I)][:6]
+    photos = [p for p in dict.fromkeys(photos) if p and not re.search(r"logo|icon|favicon|avatar|picto|banner|sprite", p, re.I)][:12]
     return {
         "url": url, "titre": title[:140], "loyer": loyer, "surface": surface, "pieces": pieces, "chambres": chambres, "cp": cp,
         "loc": (float(lat.group(1)), float(lon.group(1))) if lat and lon else None, "photos": photos,
-        "description": (desc if len(desc) > 80 else main[:1200])[:1200], "texte": alltxt[:6000],
+        "description": (desc if len(desc) > 80 else main[:3000])[:3000], "texte": alltxt[:6000],
     }
 
 

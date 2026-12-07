@@ -105,7 +105,7 @@ def normalize(ad):
     if loc and loc[0]:
         near = min(({"nom": q["nom"], "km": round(km(loc, (q["lat"], q["lon"])), 2)} for q in CONFIG["quartiers"]),
                    key=lambda x: x["km"])
-    photos = [p.get("url") or p.get("url_photo") for p in ad.get("photos") or []][:6]
+    photos = [p.get("url") or p.get("url_photo") for p in ad.get("photos") or []][:12]
     surf = ad.get("surfaceArea")
     return {
         "id": "bienici:" + ad["id"],
@@ -130,7 +130,7 @@ def normalize(ad):
         "proche": near,
         "loc": loc,
         "photos": photos,
-        "description": (ad.get("description") or "")[:1200],
+        "description": (ad.get("description") or "")[:3000],
         "publie": ad.get("publicationDate"),
     }
 

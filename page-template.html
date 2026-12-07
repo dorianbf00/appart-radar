@@ -96,6 +96,31 @@ button, select { font: inherit; color: inherit; cursor: pointer; }
 .src .display { font-size: 22px; }
 .src p { margin: 0; font-size: 13px; color: var(--gray); }
 .src span { margin-top: auto; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--accent); }
+
+/* Fiche d'une annonce (s'ouvre dans l'app) */
+.card { cursor: pointer; }
+.sheet { position: fixed; inset: 0; z-index: 20; background: #03030399; display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; overscroll-behavior: contain; }
+.sheet[hidden] { display: none; }
+.fiche { background: var(--bg); width: 100%; max-width: 760px; min-height: 100%; position: relative; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+@media (min-width: 800px) { .sheet { padding: 32px 0; } .fiche { min-height: 0; } }
+.fiche .close { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg); border-bottom: 1px solid var(--hair); padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
+.fiche .close button { border: 1px solid var(--hair); background: none; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+.fiche .close span { font-size: 12px; color: var(--gray); text-transform: uppercase; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fiche .pics { aspect-ratio: 3 / 2; }
+.fiche .pics img { object-fit: contain; background: #030303; }
+.fiche .inner { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.fiche h2 { margin: 0; font-size: 17px; line-height: 1.3; }
+.fiche .price .display { font-size: 36px; }
+.fiche .facts { font-size: 15px; gap: 6px; }
+.fiche .facts span { background: var(--card); padding: 5px 10px; }
+.fiche .where { font-size: 14px; }
+.fiche .map { width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--card); }
+.fiche .full { font-size: 14px; line-height: 1.55; white-space: pre-line; }
+.fiche .actions { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0 0; }
+.fiche .actions a { flex: 2; }
+.thumbs { display: flex; gap: 4px; overflow-x: auto; padding: 4px 16px 0; scrollbar-width: none; }
+.thumbs img { flex: none; width: 64px; height: 48px; object-fit: cover; cursor: pointer; opacity: .7; }
+body.lock { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -111,6 +136,7 @@ button, select { font: inherit; color: inherit; cursor: pointer; }
   </div>
 </nav>
 <main class="wrap" id="main"></main>
+<div class="sheet" id="sheet" hidden></div>
 
 <script>
 const DATA = /*__DATA__*/null;
@@ -201,7 +227,7 @@ function card(a) {
   const near = a.proche ? ` · ${a.proche.approx ? 'agence ' : ''}${a.proche.km < 0.15 ? 'à' : `à ${Math.round(a.proche.km * 1000 / 50) * 50} m de`} <strong>${esc(a.proche.nom)}</strong>` : '';
   const aussi = (a.aussi || []).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>`).join(', ');
   const btn = (k, l) => `<button data-id="${esc(a.id)}" data-st="${k}" aria-pressed="${s === k}">${l}</button>`;
-  return `<article class="card${a.parti ? ' gone' : ''}${s === 'non' ? ' out' : ''}">
+  return `<article class="card${a.parti ? ' gone' : ''}${s === 'non' ? ' out' : ''}" data-open="${esc(a.id)}">
     <div class="pics-wrap"><div class="pics">${pics}</div>
       <div class="badges">${badges}</div>${a.photos.length > 1 ? `<span class="nb">${a.photos.length} photos</span>` : ''}</div>
     <div class="body">
@@ -211,7 +237,7 @@ function card(a) {
       ${a.etage === 'rdc-sureleve' ? '<div class="warn">⚠ Rez-de-chaussée surélevé</div>' : ''}
       ${a.pepite ? `<div class="gem-why"><b>Pourquoi on la montre :</b> ${a.pepite.atouts.map(esc).join(' · ')}<br><b>Mais :</b> ${a.pepite.ecarts.map(esc).join(' · ')}</div>` : ''}
       ${a.description ? `<div class="desc">${esc(a.description)}</div>` : ''}
-      <div class="actions">${btn('favori', '♥')}${btn('visite', 'Visiter')}${btn('non', 'Non')}<a href="${esc(a.url)}" target="_blank" rel="noopener">Voir ↗</a></div>
+      <div class="actions">${btn('favori', '♥')}${btn('visite', 'Visiter')}${btn('non', 'Non')}<a href="#a-${encodeURIComponent(a.id)}" data-open="${esc(a.id)}">Fiche</a></div>
       <div class="meta"><span>${esc(a.source)}${aussi ? ` · aussi chez ${aussi}` : ''}${a.honoraires ? ` · honoraires ${euro(a.honoraires)}` : ''}</span><span>Vue ${ago(a.vu)}</span></div>
     </div>
   </article>`;
@@ -246,17 +272,83 @@ function render() {
     (list.length ? `<div class="grid">${list.map(card).join('')}</div>` : '<p class="empty">Rien ici pour l\'instant.</p>');
 }
 
+// Fiche : tout ce qu'on sait de l'annonce, sans quitter l'app. Le lien vers le site d'origine est en bas.
+function fiche(a) {
+  const s = statuts[a.id];
+  const arr = DATA.arrondissements.find((z) => z.cp === a.cp);
+  const etage = a.etage === 'rdc-sureleve' ? 'RDC surélevé' : a.etage == null ? 'Étage non précisé' : a.etage === 1 ? '1er étage' : `${a.etage}e étage`;
+  const facts = [
+    a.surface && `${Math.round(a.surface)} m²`, a.pieces && `${a.pieces} pièces`, a.chambres && `${a.chambres} chambre${a.chambres > 1 ? 's' : ''}`,
+    etage, a.ascenseur && 'Ascenseur', a.balcon && 'Balcon', a.meuble ? 'Meublé' : a.meuble === false && 'Non meublé', a.dpe && `DPE ${a.dpe}`,
+  ].filter(Boolean).map((f) => `<span>${esc(f)}</span>`).join('');
+  const near = a.proche ? `${a.proche.approx ? 'Agence ' : ''}${a.proche.km < 0.15 ? 'à' : `à ${Math.round(a.proche.km * 1000 / 50) * 50} m de`} <strong>${esc(a.proche.nom)}</strong>` : '';
+  const aussi = (a.aussi || []).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>`).join(', ');
+  const btn = (k, l) => `<button data-id="${esc(a.id)}" data-st="${k}" aria-pressed="${s === k}">${l}</button>`;
+  let map = '';
+  if (a.loc && !(a.proche && a.proche.approx)) {
+    const [la, lo] = a.loc, d = 0.006;
+    map = `<iframe class="map" loading="lazy" title="Plan" src="https://www.openstreetmap.org/export/embed.html?bbox=${lo - d * 1.5},${la - d},${lo + d * 1.5},${la + d}&layer=mapnik&marker=${la},${lo}"></iframe>`;
+  }
+  const pics = a.photos.map((u) => `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('');
+  return `<div class="fiche" role="dialog" aria-modal="true" aria-label="${esc(a.titre || 'Annonce')}">
+    <div class="close"><span>${esc(a.source)}</span><button data-close>Fermer ✕</button></div>
+    ${pics ? `<div class="pics-wrap"><div class="pics" id="fpics">${pics}</div>${a.photos.length > 1 ? `<span class="nb" id="fnb">1 / ${a.photos.length}</span>` : ''}</div>` : ''}
+    ${a.photos.length > 1 ? `<div class="thumbs">${a.photos.map((u, i) => `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-pic="${i}">`).join('')}</div>` : ''}
+    <div class="inner">
+      <div class="price"><span class="display">${euro(a.loyer)}</span>${a.baisse ? `<s>${euro(a.baisse)}</s>` : ''}<small>${a.loyer ? 'charges comprises' : 'loyer à vérifier'}${a.m2 ? ` · ${Math.round(a.m2)} €/m²` : ''}</small></div>
+      ${a.titre ? `<h2>${esc(a.titre)}</h2>` : ''}
+      <div class="facts">${facts}</div>
+      <div class="where"><strong>${esc(arr ? arr.nom : a.cp || 'Secteur inconnu')}</strong>${a.secteur ? ` · ${esc(a.secteur)}` : ''}${a.metro ? ` · M° ${esc(a.metro)}` : ''}${near ? `<br>${near}` : ''}</div>
+      ${a.etage === 'rdc-sureleve' ? '<div class="warn">⚠ Rez-de-chaussée surélevé</div>' : ''}
+      ${a.incomplet ? '<div class="warn">Infos incomplètes : à vérifier sur l\'annonce d\'origine</div>' : ''}
+      ${a.pepite ? `<div class="gem-why"><b>Pourquoi on la montre :</b> ${a.pepite.atouts.map(esc).join(' · ')}<br><b>Mais :</b> ${a.pepite.ecarts.map(esc).join(' · ')}</div>` : ''}
+      ${map}
+      ${a.description ? `<div class="full">${esc(a.description)}</div>` : ''}
+      <div class="meta"><span>${a.honoraires ? `Honoraires ${euro(a.honoraires)} · ` : ''}${aussi ? `Aussi chez ${aussi}` : ''}</span><span>Vue ${ago(a.vu)}</span></div>
+      <div class="actions">${btn('favori', '♥')}${btn('visite', 'Visiter')}${btn('non', 'Non')}<a href="${esc(a.url)}" target="_blank" rel="noopener">Annonce d'origine ↗</a></div>
+    </div>
+  </div>`;
+}
+let ouverte = null;
+function ouvrir(id, push = true) {
+  const a = ads.find((x) => x.id === id);
+  if (!a) return fermer(false);
+  ouverte = id;
+  const sh = $('#sheet');
+  sh.innerHTML = fiche(a); sh.hidden = false; sh.scrollTop = 0; document.body.classList.add('lock');
+  if (push) history.pushState({ fiche: id }, '', '#a-' + encodeURIComponent(id));
+  const p = $('#fpics');
+  if (p) p.addEventListener('scroll', () => { const n = $('#fnb'); if (n) n.textContent = `${Math.round(p.scrollLeft / p.clientWidth) + 1} / ${a.photos.length}`; }, { passive: true });
+}
+function fermer(back = true) {
+  if (!ouverte) return;
+  ouverte = null; $('#sheet').hidden = true; $('#sheet').innerHTML = ''; document.body.classList.remove('lock');
+  if (back && history.state && history.state.fiche) history.back();
+  else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
+const depuisHash = () => { const m = location.hash.match(/^#a-(.+)$/); m ? ouvrir(decodeURIComponent(m[1]), false) : fermer(false); };
+window.addEventListener('popstate', depuisHash);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermer(); });
+$('#sheet').addEventListener('click', (e) => {
+  if (e.target.id === 'sheet' || e.target.closest('[data-close]')) return fermer();
+  const th = e.target.closest('[data-pic]');
+  if (th) { const p = $('#fpics'); p.scrollTo({ left: p.clientWidth * +th.dataset.pic, behavior: 'smooth' }); }
+});
+
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-tab],[data-arr],[data-st],.desc');
-  if (!t) return;
+  const t = e.target.closest('[data-tab],[data-arr],[data-st],[data-open],a');
+  if (!t || t.closest('#sheet') && !t.dataset.st) return;
+  if (t.dataset.open) { e.preventDefault(); return ouvrir(t.dataset.open); }
+  if (t.tagName === 'A') return;
   if (t.dataset.tab) { state.tab = t.dataset.tab; window.scrollTo({ top: 0 }); }
   else if (t.dataset.arr) { state.arr.has(t.dataset.arr) ? state.arr.delete(t.dataset.arr) : state.arr.add(t.dataset.arr); }
   else if (t.dataset.st) {
     const { id, st } = t.dataset;
     statuts[id] === st ? delete statuts[id] : (statuts[id] = st);
     saveStatuts();
-  } else { t.classList.toggle('open'); return; }
+  }
   const y = window.scrollY; render(); window.scrollTo({ top: y });
+  if (ouverte && t.closest('#sheet')) { const sh = $('#sheet'), top = sh.scrollTop, a = ads.find((x) => x.id === ouverte); sh.innerHTML = fiche(a); sh.scrollTop = top; }
 });
 document.addEventListener('change', (e) => { if (e.target.id === 'tri') { state.tri = e.target.value; render(); } });
 document.addEventListener('input', (e) => {
@@ -267,6 +359,7 @@ document.addEventListener('input', (e) => {
 
 header();
 render();
+depuisHash();
 </script>
 </body>
 </html>
