@@ -1,5 +1,41 @@
 [
  {
+  "id": "foncia:331705174",
+  "source": "Foncia",
+  "url": "https://fr.foncia.com/location/paris-75019/appartement/331705174.htm",
+  "titre": "Location Appartement 3 pièces 56.31 m² - Paris 75019",
+  "loyer": 1305,
+  "surface": 56.31,
+  "pieces": 3,
+  "chambres": 1,
+  "cp": "75019",
+  "loc": [
+   48.89091,
+   2.37709
+  ],
+  "photos": [
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/31/2b/74/0d/45/11/3c/1a/1c/8c/6b/91/03/96/77/9c",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/78/e1/99/2b/b5/1a/c7/42/66/40/a8/e3/f7/eb/39/14",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/eb/4b/d4/b1/27/27/a9/08/86/2d/de/df/91/fd/79/45",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/d5/21/63/58/77/50/8a/62/cd/44/30/15/d7/3b/c0/0b",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/84/24/c6/ee/19/f3/9c/76/b0/52/f0/11/18/b0/4a/a5",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/26/f6/8a/91/b3/ed/de/f4/48/e3/74/24/c7/86/8e/2c",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/15/67/54/30/47/8c/9a/40/d1/49/e7/a8/b0/b2/bf/b5",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/57/b8/d7/ea/d8/00/72/fe/db/06/42/57/19/cc/a3/5d",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/09/67/a0/71/02/2c/83/11/f9/3c/7f/ab/7f/7d/45/ed",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/5a/73/70/24/82/7d/16/73/39/61/02/14/fe/85/41/9b"
+  ],
+  "description": "Situé entre les stations de métro Crimée et Corentin-Cariou, Avenue de Flandre, dans un quartier commerçant. Foncia vous propose un 3 pièces non meublé au 5ème étage sans ascenseur, au sein d'un immeuble ancien. Il dispose d'une entrée, un double séjour très lumineux et sans-vis-à-vis, une chambre qui donne au calme sur cour, une cuisine indépendante à équiper, une salle de bain et WC séparés. Le chauffage et l'eau chaude sont individuels au gaz. Visite virtuelle disponible ! \n La location pourra être déléguée à Foncia Développement et Location.",
+  "etage": 5,
+  "metro": "Crimee",
+  "proche": {
+   "nom": "Bassin de la Villette",
+   "km": 0.66
+  },
+  "incomplet": false,
+  "vu": "2026-12-07T21:41:05+00:00"
+ },
+ {
   "id": "bienici:ag922145-561512789",
   "source": "Bien'ici",
   "url": "https://www.bienici.com/annonce/ag922145-561512789",
@@ -41,6 +77,12 @@
   ],
   "description": "Situé Boulevard Davout, dans le 20ème arrondissement de Paris, au sein d'un environnement agréable et dynamique, un appartement de trois pièces à louer.\n\nSitué au 4ème étage, cet appartement bénéficie d'un emplacement privilégié dans un quartier vivant, offrant un cadre de vie agréable au quotidien.\n\nLe logement profite d'une situation idéale, à proximité de nombreux commerces de quartier, supermarchés, boulangeries, pharmacies, restaurants et services de proximité. Le secteur bénéficie également d'une excellente desserte en transports en commun, avec les lignes 3 et 9 du métro ainsi que le tramway T3b à proximité, facilitant les déplacements vers les différents quartiers de Paris.\n\nLes établissements scolaires, espaces verts et diverses infrastructures du quartier viennent compléter les atouts de cet emplacement.\n\nUn appartement idéal pour profiter d'un environnement résidentiel tout en bénéficiant des nombreux avantages de la vie parisienne.\n\nPrise de rendez-vous uniquement par mail ou via le formulaire de contact de l'annonce.\n\nÀ voir rapidement !\n\nInformations financières :\n\nLoyer charges comprises : 1 413,11 € / mois (dont 95 € de charges)\nDépôt de garantie : 1 318,11 €\nHonoraires de commercialisation : 733,20 € TTC (dont 146,83 € TTC pour l'état des lieux)\n\nConditions :\n\n- CDI hors période d'essai\n- Revenus 3 fois supérieurs au loyer\n- Pas de garants (sauf pour les étudiants non boursiers)\n\nPhotos non contractuelles.\n\nLes informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : https://www.georisques.gouv.fr.",
   "publie": "2026-11-20T16:37:42.377Z",
+  "aussi": [
+   {
+    "source": "Foncia",
+    "url": "https://fr.foncia.com/location/paris-75020/appartement/331713461.htm"
+   }
+  ],
   "vu": "2026-12-07T21:36:44+00:00"
  },
  {
