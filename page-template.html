@@ -51,8 +51,6 @@ button, select { font: inherit; color: inherit; cursor: pointer; }
 .tabs .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .sep { flex: none; width: 1px; align-self: stretch; background: var(--hair); margin: 2px 4px; }
 .filters select { border: 1px solid var(--hair); background: none; border-radius: 999px; padding: 6px 10px; font-size: 13px; font-weight: 600; flex: none; }
-.budget { flex: none; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
-.budget input { width: 120px; accent-color: var(--accent); }
 
 /* Cartes */
 .count { color: var(--gray); font-size: 12px; text-transform: uppercase; font-weight: 500; margin: 14px 0 8px; }
@@ -153,12 +151,10 @@ const saveStatuts = () => localStorage.setItem(STORE, JSON.stringify(statuts));
 const TABS = [
   ['toutes', 'Toutes'], ['pepites', '✦ Pépites'], ['nouvelles', 'Nouvelles'], ['favori', '♥ Favoris'], ['visite', 'À visiter'], ['non', 'Écartées'], ['sources', 'Autres sources'],
 ];
-const state = { tab: 'toutes', arr: new Set(), tri: 'recent', loyerMax: null, proches: false };
+const state = { tab: 'toutes', arr: new Set(), tri: 'recent', proches: false };
 
 const ads = DATA.annonces.map((a) => ({ ...a, m2: a.loyer && a.surface ? a.loyer / a.surface : null }));
 const isNew = (a) => !a.parti && Date.now() - new Date(a.vu) < NEW_HOURS * 3600e3;
-const maxLoyer = Math.ceil(Math.max(...ads.map((a) => a.loyer || 0), 1000) / 100) * 100;
-state.loyerMax = DATA.criteres.loyerMax || maxLoyer;
 
 function ago(iso) {
   const h = (Date.now() - new Date(iso)) / 3600e3;
@@ -195,7 +191,6 @@ function bar() {
       ${[['recent', 'Plus récentes'], ['prix', 'Moins chères'], ['m2', '€/m² le plus bas'], ['surface', 'Plus grandes'], ['proche', 'Plus près de nos quartiers']]
         .map(([k, l]) => `<option value="${k}" ${state.tri === k ? 'selected' : ''}>${l}</option>`).join('')}
     </select>
-    <label class="budget">≤ <input type="range" id="loyer" min="1000" max="${maxLoyer}" step="50" value="${state.loyerMax}"><span id="loyerv">${euro(state.loyerMax)}</span></label>
     <span class="sep"></span>
     ${arrs.map((z) => `<button class="chip" data-arr="${z.cp}" aria-pressed="${state.arr.has(z.cp)}">${z.nom}</button>`).join('')}`;
 }
@@ -259,7 +254,7 @@ function sources() {
 function render() {
   bar();
   if (state.tab === 'sources') { $('#main').innerHTML = sources(); return; }
-  let list = ads.filter((a) => inTab(a, state.tab) && (!a.loyer || a.loyer <= state.loyerMax || (a.pepite && state.loyerMax >= (DATA.criteres.loyerMax || 0))) && (!state.arr.size || state.arr.has(a.cp)));
+  let list = ads.filter((a) => inTab(a, state.tab) && (!state.arr.size || state.arr.has(a.cp)));
   const by = {
     recent: (a, b) => (!!a.parti - !!b.parti) || (b.vu > a.vu ? 1 : b.vu < a.vu ? -1 : 0),
     prix: (a, b) => (a.loyer ?? 1e9) - (b.loyer ?? 1e9),
@@ -351,11 +346,6 @@ document.addEventListener('click', (e) => {
   if (ouverte && t.closest('#sheet')) { const sh = $('#sheet'), top = sh.scrollTop, a = ads.find((x) => x.id === ouverte); sh.innerHTML = fiche(a); sh.scrollTop = top; }
 });
 document.addEventListener('change', (e) => { if (e.target.id === 'tri') { state.tri = e.target.value; render(); } });
-document.addEventListener('input', (e) => {
-  if (e.target.id !== 'loyer') return;
-  state.loyerMax = +e.target.value; $('#loyerv').textContent = euro(state.loyerMax);
-  clearTimeout(window._t); window._t = setTimeout(() => { const y = window.scrollY; render(); window.scrollTo({ top: y }); $('#loyer').focus(); }, 150);
-});
 
 header();
 render();

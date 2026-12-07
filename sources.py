@@ -75,6 +75,40 @@ DETAIL = re.compile(r"(annonce|bien|propriete|property|detail|fiche|location-|/l
 NOT_DETAIL = re.compile(r"(mettre|confier|gestion-locative|estim|vendre|achat|acheter|contact|agence|equipe|blog|actualit|mentions|cookies|"
                         r"recrut|honoraires|faq|login|compte|favoris|alerte|\.pdf|\.jpg|\.png|\.css|\.js\b|mailto:|tel:|javascript:|#|page=|/page/|tri=|sort=|lang=)", re.I)
 
+NOMBRES = {"une": 1, "un": 1, "deux": 2, "trois": 3, "quatre": 4}
+
+
+def foncia(arrondissements):
+    """Foncia (administrateur de biens, beaucoup de locations à Paris) : le site appelle une recherche publique."""
+    out, page = [], 1
+    slugs = [f"paris-{z['cp']}" for z in arrondissements]
+    while True:
+        body = {"type": "location", "filters": {"localities": {"slugs": slugs}, "typesBien": ["appartement"]}, "size": 100, "page": page}
+        req = urllib.request.Request("https://fnc-api.prod.fonciatech.net/annonces/annonces/search", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": UA,
+                                              "Origin": "https://fr.foncia.com", "Referer": "https://fr.foncia.com/"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            d = json.load(r)
+        fresh = [it for it in d.get("annonces") or [] if f"foncia:{it.get('reference')}" not in {a["id"] for a in out}]
+        for it in fresh:
+            if it.get("status") not in (None, "active"):
+                continue
+            desc = it.get("description") or ""
+            ch = re.search(r"\b(une|un|deux|trois|quatre|\d)\s+(?:belles?\s+|grandes?\s+|vraies?\s+)?chambres?\b", desc, re.I)
+            surf = (it.get("surface") or {})
+            out.append({
+                "id": f"foncia:{it['reference']}", "source": "Foncia", "url": "https://fr.foncia.com" + it["canonicalUrl"],
+                "titre": (it.get("titles") or {}).get("main", ""), "loyer": it.get("loyer"),
+                "surface": surf.get("habitable") or surf.get("carrez") or surf.get("totale"), "pieces": it.get("nbPiece"),
+                "chambres": (NOMBRES.get(ch.group(1).lower()) or int(ch.group(1))) if ch else None,
+                "cp": (it.get("localisation") or {}).get("codePostal"), "loc": None,
+                "photos": (it.get("mediasCDN") or it.get("medias") or [])[:12], "description": desc[:3000], "texte": desc,
+            })
+        if len(out) >= d.get("total", 0) or not fresh or page >= 10:
+            return out
+        page += 1
+
+
 
 def liens_fiches(page_url, html):
     base = urllib.parse.urlparse(page_url)

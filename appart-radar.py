@@ -150,7 +150,7 @@ def station_citee(txt):
     t = unicodedata.normalize("NFKD", txt.lower())
     t = re.sub(r"[^a-z0-9]+", " ", "".join(c for c in t if not unicodedata.combining(c)))
     best = None
-    for m in re.finditer(r"\b(?:m|metro|metros|station|stations|rer|ligne \d+)\s+(?:ligne \d+ )?", t):
+    for m in re.finditer(r"\b(?:m|metro|metros|station|stations|rer|ligne \d+|proche(?: de| du| de la)?|pres(?: de| du)|a deux pas(?: de| du)|quartier(?: de| du)?)\s+(?:ligne \d+ )?", t):
         tail = t[m.end(): m.end() + 40]
         for name, ll in STATIONS.items():
             if tail.startswith(name + " ") or tail == name:
@@ -272,6 +272,12 @@ def main():
         every += o
     except Exception as e:
         print(f"Orpi : erreur {e!r}")
+    try:
+        f_ = [completer(a) for a in sources.foncia(CONFIG["arrondissements"])]
+        print(f"Foncia : {len(f_)} annonces")
+        every += f_
+    except Exception as e:
+        print(f"Foncia : erreur {e!r}")
     try:
         print("Sites d'agences et bailleurs :")
         s_ = [completer(a) for a in sources.collecter_sites()]

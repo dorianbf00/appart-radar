@@ -24,6 +24,17 @@
    "note": "Une seule recherche couvre toutes les agences Orpi (Optimum 19e, Parc Immo 19e, Optimum 20e, Gambetta, Urban Success, Nouallet, Invest Immo…). Données propres en JSON dans la page."
   },
   {
+   "nom": "Foncia (tout le réseau)",
+   "type": "reseau",
+   "secteur": "10e, 11e, 19e, 20e, 3e, 12e",
+   "site": "https://fr.foncia.com",
+   "annonces": "https://fr.foncia.com/location/paris-75/appartement",
+   "lecture": "ok",
+   "modele": "foncia",
+   "integre": true,
+   "note": "Gros administrateur de biens : beaucoup de locations gérées en direct."
+  },
+  {
    "nom": "in'li",
    "type": "bailleur",
    "secteur": "19e, 20e surtout",
