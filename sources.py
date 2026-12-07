@@ -1,0 +1,266 @@
+"""Sources d'annonces en plus de Bien'ici : Orpi (tout le réseau), puis tous les sites lisibles
+de data/agences.json (agences indépendantes, in'li, CDC Habitat…) via un lecteur de fiches générique.
+
+Lecteur générique : on ouvre la page « nos locations » du site, on repère les liens vers les fiches,
+et on lit chaque NOUVELLE fiche (loyer, surface, pièces, chambres, étage, texte, photos, position).
+Les fiches déjà lues sont gardées dans data/fiches.json : on ne les relit pas à chaque passage.
+"""
+import concurrent.futures as cf
+import html as H
+import json
+import re
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"
+CACHE = ROOT / "data" / "fiches.json"
+MAX_FICHES_PAR_SITE = 30
+NOMBRES = {"un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6}
+
+
+def get(url, timeout=20, limit=2_000_000):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.geturl(), r.read(limit).decode("utf-8", "ignore")
+
+
+def num(s):
+    s = re.sub(r"[\s  .]", "", s).replace(",", ".")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+# --- Orpi : une recherche couvre toutes les agences du réseau -------------------------------
+def orpi(arrondissements):
+    p = [("realEstateTypes[0]", "appartement"), ("transaction", "rent"), ("sort", "date-down")]
+    for i, z in enumerate(arrondissements):
+        slug = f"paris-{int(z['cp'][-2:])}"
+        p += [(f"locations[{i}][value]", slug), (f"locations[{i}][label]", slug)]
+    _, h = get("https://www.orpi.com/recherche?" + urllib.parse.urlencode(p))
+    i = h.find('"items":[')
+    if i < 0:
+        return []
+    items, _ = json.JSONDecoder().raw_decode(h[i + 8:])
+    out = []
+    for it in items:
+        tags = " ".join(it.get("tags") or [])
+        ch = re.search(r"(\d+)\s*chambre", tags)
+        et = re.search(r"Etage\s*:\s*(\w+)", tags, re.I)
+        etage = None
+        if et:
+            etage = "rdc" if re.match(r"(0|rdc|rez)", et.group(1), re.I) else (int(et.group(1)) if et.group(1).isdigit() else None)
+        cp = re.search(r"750\d\d", it.get("slug", ""))
+        out.append({
+            "id": f"orpi:{it['id']}", "source": f"Orpi {(it.get('agency') or {}).get('name', '')}".strip(),
+            "url": f"https://www.orpi.com/annonce-location-{it['slug']}/",
+            "titre": (it.get("longAd") or "").split(".")[0][:120], "loyer": it.get("price"), "surface": it.get("surface"),
+            "pieces": max(it.get("nbRooms") or 0, int(ch.group(1)) + 1 if ch else 0) or None,
+            "chambres": int(ch.group(1)) if ch else None, "etage": etage,
+            "meuble": True if "Meublé" in tags and "Non meublé" not in tags else (False if "Non meublé" in tags else None),
+            "cp": cp.group(0) if cp else None, "loc": (it.get("latitude"), it.get("longitude")) if it.get("latitude") else None,
+            "photos": (it.get("images") or [])[:6], "description": (it.get("longAd") or "")[:1200],
+            "texte": f"{it.get('longAd') or ''} {tags}",
+        })
+    return out
+
+
+# --- Lecteur générique de fiches -------------------------------------------------------------
+DETAIL = re.compile(r"(annonce|bien|propriete|property|detail|fiche|location-|/louer/|/location/|/rent/|ref|offre|logement|appartement)", re.I)
+NOT_DETAIL = re.compile(r"(mettre|confier|gestion-locative|estim|vendre|achat|acheter|contact|agence|equipe|blog|actualit|mentions|cookies|"
+                        r"recrut|honoraires|faq|login|compte|favoris|alerte|\.pdf|\.jpg|\.png|\.css|\.js\b|mailto:|tel:|javascript:|#|page=|/page/|tri=|sort=|lang=)", re.I)
+
+
+def liens_fiches(page_url, html):
+    base = urllib.parse.urlparse(page_url)
+    host = base.netloc.replace("www.", "")
+    seen, out = set(), []
+    for href in re.findall(r'href="([^"]+)"', html):
+        u = urllib.parse.urljoin(page_url, H.unescape(href)).split("#")[0]
+        p = urllib.parse.urlparse(u)
+        if p.netloc.replace("www.", "") != host or u.rstrip("/") == page_url.rstrip("/"):
+            continue
+        path = p.path + ("?" + p.query if p.query else "")
+        if NOT_DETAIL.search(path) or not DETAIL.search(path) or not re.search(r"\d{3,}", re.sub(r"750\d\d|ville_bien|/\d{1,2}/\d{1,2}/?$", "", path)):
+            continue
+        if u not in seen:
+            seen.add(u)
+            out.append(u)
+    return out[:MAX_FICHES_PAR_SITE]
+
+
+def texte(html):
+    html = re.sub(r"<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+    html = re.sub(r"<(nav|footer|header)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+    return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", html))).strip()
+
+
+def meta(html, prop):
+    m = re.search(rf'<meta[^>]+(?:property|name)="{prop}"[^>]+content="([^"]*)"', html, re.I) or \
+        re.search(rf'<meta[^>]+content="([^"]*)"[^>]+(?:property|name)="{prop}"', html, re.I)
+    return H.unescape(m.group(1)) if m else ""
+
+
+NON_LOGEMENT = re.compile(r"parking|\bbox\b|garage|\bcave\b|boutique|commerce|local[- ]commercial|locaux|bureaux?\b|entrep[oô]t|terrain|"
+                         r"fonds de commerce|murs commerciaux", re.I)
+PAGE_LISTE = re.compile(r"^(nos annonces|nos biens|nos locations|r[ée]sultats?|liste des|recherche|\d+ (biens|annonces|r[ée]sultats))|"
+                        r"cr[ée]ation de compte|connexion|se connecter", re.I)
+PRIX = r"(\d[\d\s\u00a0\u202f.]{2,7}(?:,\d+)?)\s*(?:€|euros?)"
+
+
+def premier(pats, textes, lo, hi):
+    for t in textes:
+        for pat in pats:
+            for m in re.finditer(pat, t or "", re.I):
+                v = num(m.group(1))
+                if v and lo <= v <= hi:
+                    return v
+    return None
+
+
+def lire_fiche(url, html):
+    """Extrait ce qu'on peut d'une fiche d'annonce, quel que soit le site. None si ce n'est pas un logement à louer."""
+    def clean(x):
+        return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", x or ""))).strip()
+    cands = [meta(html, "og:title"), (re.search(r"<title>(.*?)</title>", html, re.S | re.I) or [None, ""])[1],
+             (re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S | re.I) or [None, ""])[1]]
+    cands = [clean(c) for c in cands if clean(c)]
+    path = urllib.parse.unquote(urllib.parse.urlparse(url).path).replace("-", " ").replace("_", " ").replace("/", " ")
+    if cands and re.search(r"^(nos annonces|nos biens|nos locations|r[ée]sultats?|liste des|\d+ (biens|annonces))", cands[0], re.I):
+        return None  # page de liste, pas une fiche
+    title = next((c for c in cands if not PAGE_LISTE.search(c)), "")
+    if not title:  # titre inutilisable (ex. « Création de compte ») : l'adresse de la page décrit souvent le bien
+        slug = re.sub(r"\.html?$|\b\d[\d ]{4,}\b", " ", path.split(" fiches ")[-1]).strip()
+        if len(slug) < 15:
+            return None
+        title = re.sub(r"\s+", " ", slug)[:140]
+    desc = meta(html, "og:description") or meta(html, "description")
+    if NON_LOGEMENT.search(title) or NON_LOGEMENT.search(path):
+        return None
+    t = texte(html)
+    h1 = t.find(title[:30]) if title else -1
+    main = t[h1:] if h1 > 0 else t
+    alltxt = f"{title} {desc} {main}"
+    if re.search(r"prix de vente|honoraires? (?:à la )?charge (?:de l')?acqu[ée]reur|\bFAI\b|à vendre|en vente", f"{title} {path} {desc}", re.I):
+        return None
+    if not re.search(r"/\s*mois|par mois|charges comprises|\bCC\b|loyer|à louer|location|louer", f"{title} {path} {desc} {main[:3000]}", re.I):
+        return None
+
+    # L'adresse de la page donne souvent le prix (« ...-881-00-euros-cc ») : plus fiable que le reste de la page
+    upath = re.sub(r"(\d) 00 euros", r"\1 euros", path)
+    loyer = premier([PRIX + r"\s*(?:cc|c\.c\.|charges comprises|/\s*mois|par mois|mensuel|hc)",
+                     r"loyer(?: mensuel)?(?: charges comprises| cc)?\s*:?\s*" + PRIX], [title, upath, desc, main[:6000]], 400, 8000) \
+        or premier([PRIX], [title, upath, desc, main[:3000]], 400, 8000)
+    m = re.search(r"\b(\d{3,4}) euros\b", upath)
+    if m and 400 <= int(m.group(1)) <= 8000:
+        loyer = float(m.group(1))
+    hc = re.search(r"loyer (?:hors charges|hc)\s*:?\s*" + PRIX, alltxt, re.I)
+    ch = re.search(r"(?:provisions? (?:sur|de|pour) )?charges\s*(?:mensuelles)?\s*:?\s*(\d[\d\s\u00a0\u202f.]{1,5}(?:,\d+)?)\s*€", alltxt, re.I)
+    if hc and ch and not re.search(r"\bcc\b|charges comprises", f"{title} {desc} {main[:1500]}", re.I):
+        a, b = num(hc.group(1)), num(ch.group(1))
+        if a and b and b < a and loyer and abs(loyer - a) < 1:
+            loyer = a + b
+
+    M2 = r"(\d{2,3}(?:[.,]\d{1,2})?)\s*(?:m²|m2|m\s?²|&sup2;|mètres carrés)"
+    surface = premier([r"surface(?: habitable| loi carrez| totale)?\s*:?\s*" + M2, M2], [title, path, desc, main[:5000]], 12, 400)
+    P = r"\b(\d)\s*pi[èe]ces?\b|\b[TF](\d)\b|\b(studio|studette)\b"
+    pieces = None
+    for tx in (title, path, desc, main[:5000]):
+        m = re.search(P, tx or "", re.I)
+        if m:
+            pieces = 1 if m.group(3) else int(m.group(1) or m.group(2))
+            break
+    chambres = re.search(r"\b(\d|une|deux|trois|quatre|cinq)\s+(?:grandes?\s+|belles?\s+)?chambres?\b", alltxt, re.I)
+    chambres = (int(chambres.group(1)) if chambres.group(1).isdigit() else NOMBRES.get(chambres.group(1).lower())) if chambres else None
+    if chambres and pieces and chambres >= pieces:  # « 2 pièces » + « 2 chambres » = incohérent, on se fie aux pièces
+        chambres = pieces - 1 if pieces > 1 else None
+    # Code postal : d'abord titre / adresse de la page / résumé. Un code hors Paris (ou une ville de banlieue) => pas Paris.
+    cp = None
+    head = f"{url} {title} {path} {desc}"
+    codes = re.findall(r"\b((?:75|77|78|91|92|93|94|95)\d{3})\b", head)
+    if codes:
+        cp = codes[0]
+    else:
+        m = re.search(r"paris\s*[- ]?\s*(\d{1,2})\s*(?:e|è|ème|eme|er|ème arrondissement)?\b(?!\s*(?:pi[èe]ce|m²|m2|chambre))", head, re.I)
+        if m and 1 <= int(m.group(1)) <= 20:
+            cp = f"750{int(m.group(1)):02d}"
+        elif not re.search(r"\bparis\b", head, re.I) and re.search(r"\b(pantin|montreuil|bagnolet|vincennes|saint[- ]mand[ée]|aubervilliers|lilas|pr[ée] saint gervais|boulogne|levallois|ivry|issy|clichy|neuilly|saint[- ]ouen|charenton|courbevoie|puteaux|nanterre)\b", head, re.I):
+            cp = None
+        else:
+            m = re.findall(r"\b750(\d{2})\b", main[:1500])
+            if m:
+                cp = "750" + max(set(m), key=m.count)
+    lat = re.search(r'"?lat(?:itude)?"?\s*[:=]\s*"?(48\.\d{3,})', html)
+    lon = re.search(r'"?(?:lng|lon|longitude)"?\s*[:=]\s*"?(2\.\d{3,})', html)
+    photos = [meta(html, "og:image")] + re.findall(r'(?:src|data-src|href)="(https?://[^"]+\.(?:jpe?g|webp)(?:\?[^"]*)?)"', html, re.I)
+    photos = [p for p in dict.fromkeys(photos) if p and not re.search(r"logo|icon|favicon|avatar|picto|banner|sprite", p, re.I)][:6]
+    return {
+        "url": url, "titre": title[:140], "loyer": loyer, "surface": surface, "pieces": pieces, "chambres": chambres, "cp": cp,
+        "loc": (float(lat.group(1)), float(lon.group(1))) if lat and lon else None, "photos": photos,
+        "description": (desc if len(desc) > 80 else main[:1200])[:1200], "texte": alltxt[:6000],
+    }
+
+
+def lire_site(src, cache):
+    """Page « nos locations » d'un site -> fiches (nouvelles lues, anciennes reprises du cache)."""
+    try:
+        page_url, html = get(src["annonces"])
+    except Exception as e:
+        return src, [], f"page inaccessible ({type(e).__name__})"
+    liens = liens_fiches(page_url, html)
+    fiches = []
+    for u in liens:
+        if u in cache:
+            if cache[u]:
+                fiches.append(cache[u])
+            continue
+        try:
+            _, h = get(u, timeout=15, limit=1_500_000)
+            f = lire_fiche(u, h)
+        except Exception:
+            continue  # on réessaiera au prochain passage
+        cache[u] = f
+        if f:
+            fiches.append(f)
+        time.sleep(0.3)
+    return src, fiches, f"{len(liens)} liens, {len(fiches)} locations"
+
+
+def sites_lisibles():
+    d = json.loads((ROOT / "data" / "agences.json").read_text(encoding="utf-8"))
+    out, seen = [], set()
+    for s in d["sources"]:
+        if s.get("lecture") == "ok" and s.get("modele") in ("inli", "cdc"):
+            out.append({"nom": s["nom"], "annonces": s["annonces"], "type": s["type"]})
+    for a in d["agences"]:
+        if a["type"] == "independante" and a.get("lecture") in ("ok", "page location sans prix (js ?)") and a.get("annonces") and a["annonces"] not in seen \
+                and not re.search(r"foncia|orpi|century21|laforet|guy-hoquet|stephaneplaza|nestenn|era-immobilier|citya|nexity", a["annonces"]):
+            seen.add(a["annonces"])
+            out.append({"nom": a["nom"], "annonces": a["annonces"], "type": "agence", "agence_loc": (a.get("lat"), a.get("lon"))})
+    for s in out:
+        seen.add(s["annonces"])
+    return out
+
+
+def collecter_sites(log=print):
+    cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+    sites = sites_lisibles()
+    res = []
+    with cf.ThreadPoolExecutor(10) as ex:
+        for src, fiches, msg in ex.map(lambda s: lire_site(s, cache), sites):
+            log(f"   {src['nom'][:40]:40} {msg}")
+            for f in fiches:
+                f = dict(f)
+                f["id"] = "site:" + f["url"]
+                f["source"] = src["nom"]
+                if not f.get("loc") and src.get("agence_loc") and src["agence_loc"][0]:
+                    f["loc_agence"] = src["agence_loc"]
+                res.append(f)
+    CACHE.parent.mkdir(exist_ok=True)
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    return res

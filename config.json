@@ -1,0 +1,154 @@
+{
+  "criteres": {
+    "chambresMin": 2,
+    "surfaceMin": 40,
+    "loyerMax": 1500,
+    "exclure": [
+      "rez-de-chaussée"
+    ]
+  },
+  "rayonQuartierKm": 0.8,
+  "arrondissements": [
+    {
+      "cp": "75010",
+      "nom": "10e",
+      "bienici": "-9528",
+      "entier": true
+    },
+    {
+      "cp": "75011",
+      "nom": "11e",
+      "bienici": "-9533",
+      "entier": true
+    },
+    {
+      "cp": "75019",
+      "nom": "19e",
+      "bienici": "-9552",
+      "entier": false
+    },
+    {
+      "cp": "75020",
+      "nom": "20e",
+      "bienici": "-9529",
+      "entier": false
+    },
+    {
+      "cp": "75003",
+      "nom": "3e",
+      "bienici": "-20742",
+      "entier": false
+    },
+    {
+      "cp": "75012",
+      "nom": "12e",
+      "bienici": "-9525",
+      "entier": false
+    }
+  ],
+  "quartiers": [
+    {
+      "nom": "Laumière",
+      "lat": 48.8851,
+      "lon": 2.3794
+    },
+    {
+      "nom": "Ourcq",
+      "lat": 48.8869,
+      "lon": 2.3866
+    },
+    {
+      "nom": "Porte de Pantin",
+      "lat": 48.8885,
+      "lon": 2.392
+    },
+    {
+      "nom": "Bassin de la Villette",
+      "lat": 48.886,
+      "lon": 2.372
+    },
+    {
+      "nom": "Stalingrad",
+      "lat": 48.8843,
+      "lon": 2.3659
+    },
+    {
+      "nom": "Jaurès",
+      "lat": 48.8819,
+      "lon": 2.3704
+    },
+    {
+      "nom": "Colonel Fabien",
+      "lat": 48.8782,
+      "lon": 2.3704
+    },
+    {
+      "nom": "Bolivar",
+      "lat": 48.8807,
+      "lon": 2.3741
+    },
+    {
+      "nom": "Buttes-Chaumont",
+      "lat": 48.8809,
+      "lon": 2.3828
+    },
+    {
+      "nom": "Belleville",
+      "lat": 48.8722,
+      "lon": 2.3767
+    },
+    {
+      "nom": "Pyrénées",
+      "lat": 48.874,
+      "lon": 2.385
+    },
+    {
+      "nom": "Goncourt",
+      "lat": 48.87,
+      "lon": 2.3708
+    },
+    {
+      "nom": "Canal Saint-Martin",
+      "lat": 48.871,
+      "lon": 2.363
+    },
+    {
+      "nom": "Oberkampf",
+      "lat": 48.8648,
+      "lon": 2.3681
+    },
+    {
+      "nom": "Ménilmontant",
+      "lat": 48.8664,
+      "lon": 2.3834
+    },
+    {
+      "nom": "Filles du Calvaire",
+      "lat": 48.8631,
+      "lon": 2.3667
+    },
+    {
+      "nom": "Gambetta",
+      "lat": 48.865,
+      "lon": 2.3985
+    },
+    {
+      "nom": "Bastille",
+      "lat": 48.8531,
+      "lon": 2.3691
+    },
+    {
+      "nom": "Nation",
+      "lat": 48.8483,
+      "lon": 2.3959
+    }
+  ],
+  "pepites": {
+    "_lisez-moi": "Annonces hors critères stricts mais qui valent le coup d'oeil : montrées à part, avec la raison.",
+    "rayonKm": 1.5,
+    "depassementLoyer": 0.1,
+    "t2SurfaceMin": 50,
+    "prixM2Max": 27,
+    "surfaceGrand": 55
+  }
+}

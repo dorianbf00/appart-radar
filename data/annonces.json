@@ -1,0 +1,216 @@
+[
+ {
+  "id": "orpi:1510439",
+  "source": "Orpi Agence immobilière Paris 17 Orpi Nouallet",
+  "url": "https://www.orpi.com/annonce-location-appartement-t2-paris-11-75011-73d4befd-66eb-49e9-9be4-b9f592088e9b/",
+  "titre": "BEAU 3 PIÈCES SPACIEUX ET LUMINEUX – 51 m² – PARIS 11ᵉ",
+  "loyer": 1499,
+  "surface": 51.11,
+  "pieces": 3,
+  "chambres": 2,
+  "etage": 1,
+  "meuble": false,
+  "cp": "75011",
+  "loc": [
+   48.8593744,
+   2.381964
+  ],
+  "photos": [
+   "https://cutjhqvjma.cloudimg.io/_prod_/sweepbright-s3/73d4befd-66eb-49e9-9be4-b9f592088e9b--0a9c91f5-d01d-4050-96f4-524f201d069e.jpeg?p=estate-result-item&ci_url_encoded=1&ci_sign=63e3e84b4bd1deb5fce0b82f2cd848b0b505c420",
+   "https://cutjhqvjma.cloudimg.io/_prod_/sweepbright-s3/73d4befd-66eb-49e9-9be4-b9f592088e9b--a2b7a713-02c6-475b-9b0f-a83d76276803.jpg?p=estate-result-item&ci_url_encoded=1&ci_sign=faadfb6f964914ec62f8ceaafe8ab40f370f3674",
+   "https://cutjhqvjma.cloudimg.io/_prod_/sweepbright-s3/73d4befd-66eb-49e9-9be4-b9f592088e9b--d20de240-eacd-41ac-81b9-614f2afbd293.jpeg?p=estate-result-item&ci_url_encoded=1&ci_sign=c97bb2967be11947b9823bc12f42f44b7e90c5dc",
+   "https://cutjhqvjma.cloudimg.io/_prod_/sweepbright-s3/73d4befd-66eb-49e9-9be4-b9f592088e9b--aad3669a-812a-4b9a-9b1c-ef635f57284f.jpeg?p=estate-result-item&ci_url_encoded=1&ci_sign=f6f38adbe599caf5bd37f339b2dfaecbadf8db0a",
+   "https://cutjhqvjma.cloudimg.io/_prod_/sweepbright-s3/73d4befd-66eb-49e9-9be4-b9f592088e9b--7ba3ebfa-b8d1-450a-a2a8-e006a7394f53.jpeg?p=estate-result-item&ci_url_encoded=1&ci_sign=0b7941c94d7c613853ee22cf630c34a29bd5b239",
+   "https://cutjhqvjma.cloudimg.io/_prod_/sweepbright-s3/73d4befd-66eb-49e9-9be4-b9f592088e9b--a612dc93-a157-4297-ae94-9e599630bad4.jpeg?p=estate-result-item&ci_url_encoded=1&ci_sign=3ede92722cd34a6f6bdb6073adc61bd19c55ffe1"
+  ],
+  "description": "BEAU 3 PIÈCES SPACIEUX ET LUMINEUX – 51 m² – PARIS 11ᵉ. # À LOUER – BEAU 3 PIÈCES SPACIEUX ET LUMINEUX – 51 m² – PARIS 11ᵉ\n\nSitué au **19 rue Camille …",
+  "proche": {
+   "nom": "Ménilmontant",
+   "km": 0.79
+  },
+  "incomplet": false,
+  "vu": "2026-12-07T16:41:39+00:00"
+ },
+ {
+  "url": "https://www.inli.fr/location-appartement-paris-75020/PRV-056205",
+  "titre": "Appartement 52m² à louer à PARIS (75020) | In'li",
+  "loyer": 1385.0,
+  "surface": 52.0,
+  "pieces": 2,
+  "chambres": null,
+  "cp": "75020",
+  "loc": [
+   48.859357,
+   2.408048
+  ],
+  "photos": [
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056205/Capture%20d%E2%80%99%C3%A9cran%202023-08-02%20170712-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056410/1%20IGH%20Giralda%2C%20Vitruve-Paris%2061%20109-compressed.jpg"
+  ],
+  "description": "Location appartement 52m² à prix maîtrisé à PARIS (75020). Loyer : 1 385€ CC. Parking disponible, Gardien, Ascenseur. Réservé salariés secteur privé. Visite virtuelle & candidature en ligne.",
+  "id": "site:https://www.inli.fr/location-appartement-paris-75020/PRV-056205",
+  "source": "in'li",
+  "etage": 1,
+  "proche": {
+   "nom": "Gambetta",
+   "km": 0.94
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "T2 de 52 m² (assez grand pour un bureau ou une 2e chambre ?)",
+    "à 950 m de Gambetta, un peu hors secteur"
+   ],
+   "atouts": [
+    "27 €/m², bien sous les prix du quartier"
+   ]
+  },
+  "vu": "2026-12-07T16:41:39+00:00"
+ },
+ {
+  "url": "https://www.inli.fr/location-appartement-paris-75020/PRV-056410",
+  "titre": "Appartement 53m² à louer à PARIS (75020) | In'li",
+  "loyer": 1328.0,
+  "surface": 53.0,
+  "pieces": 2,
+  "chambres": 1,
+  "cp": "75020",
+  "loc": [
+   48.859357,
+   2.408048
+  ],
+  "photos": [
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056410/1%20IGH%20Giralda%2C%20Vitruve-Paris%2061%20109-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056410/2%20M%C3%A9dia%20%2868%29-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056410/3%20M%C3%A9dia%20%2864%29-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056410/4%20M%C3%A9dia%20%2867%29-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056410/4M%C3%A9dia%20%2862%29-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056410/IGH%20Giralda%2C%20Vitruve-Paris%2061%20118-compressed.JPG"
+  ],
+  "description": "Location appartement 53m² à prix maîtrisé à PARIS (75020). Loyer : 1 328€ CC. Gardien, Ascenseur. Réservé salariés secteur privé. Visite virtuelle & candidature en ligne.",
+  "id": "site:https://www.inli.fr/location-appartement-paris-75020/PRV-056410",
+  "source": "in'li",
+  "etage": 22,
+  "proche": {
+   "nom": "Gambetta",
+   "km": 0.94
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "T2 de 53 m² (assez grand pour un bureau ou une 2e chambre ?)",
+    "à 950 m de Gambetta, un peu hors secteur"
+   ],
+   "atouts": [
+    "25 €/m², bien sous les prix du quartier"
+   ]
+  },
+  "vu": "2026-12-07T16:41:39+00:00"
+ },
+ {
+  "url": "https://www.inli.fr/location-appartement-paris-75019/PRV-060605",
+  "titre": "Appartement 55m² à louer à PARIS (75019) | In'li",
+  "loyer": 1376.0,
+  "surface": 55.0,
+  "pieces": 3,
+  "chambres": 2,
+  "cp": "75019",
+  "loc": [
+   48.894837,
+   2.372131
+  ],
+  "photos": [
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20060605/1.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20060605/2.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20060605/2507-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20060605/2508-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20060605/2511-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20060605/2512-compressed.jpg"
+  ],
+  "description": "Location appartement 55m² à prix maîtrisé à PARIS (75019). Loyer : 1 376€ CC. Gardien, Ascenseur. Réservé salariés secteur privé. Visite virtuelle & candidature en ligne.",
+  "id": "site:https://www.inli.fr/location-appartement-paris-75019/PRV-060605",
+  "source": "in'li",
+  "etage": 2,
+  "proche": {
+   "nom": "Bassin de la Villette",
+   "km": 0.98
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "à 1000 m de Bassin de la Villette, un peu hors secteur"
+   ],
+   "atouts": [
+    "25 €/m², bien sous les prix du quartier",
+    "grand : 55 m²"
+   ]
+  },
+  "vu": "2026-12-07T16:41:39+00:00"
+ },
+ {
+  "url": "https://www.dome-immobilier.fr/location/1-paris/12-paris-12eme-arrondissement/appartement/t2/1554-m-michel-bizot/",
+  "titre": "M° MICHEL BIZOT",
+  "loyer": 1000.0,
+  "surface": 51.51,
+  "pieces": 2,
+  "chambres": 1,
+  "cp": "75012",
+  "loc": [
+   48.83712,
+   2.40233
+  ],
+  "photos": [
+   "//dome-immobilier.staticlbi.com/1200xauto/images/biens/1/3711e77312bcfaf3760b94615eeb1216/photo_d17469dcf817ce7ee1fbc945016f1dc9.jpg"
+  ],
+  "description": " M° MICHEL BIZOT (L8) - Porte de Charenton proche Tram 3 \n Au 3ème étage d'une résidence de bon standing, gardiennée et sécurisée \n Beau 2 pièces meublé, 51,51 M² sur jardin. Balcon. Cuisine ouverte. Placards. Soleil. \n Cave et PARKING... ",
+  "id": "site:https://www.dome-immobilier.fr/location/1-paris/12-paris-12eme-arrondissement/appartement/t2/1554-m-michel-bizot/",
+  "source": "Le Dome Immobilier",
+  "etage": 3,
+  "metro": "Michel Bizot",
+  "proche": {
+   "nom": "Nation",
+   "km": 1.33
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "T2 de 52 m² (assez grand pour un bureau ou une 2e chambre ?)",
+    "à 1350 m de Nation, un peu hors secteur"
+   ],
+   "atouts": [
+    "19 €/m², bien sous les prix du quartier"
+   ]
+  },
+  "vu": "2026-12-07T16:41:39+00:00"
+ },
+ {
+  "url": "https://www.mk-immobilier.com/bien/2-3-pieces-47m-paris-75012-4283",
+  "titre": "2-3 pièces 47m² | MK Immobilier",
+  "loyer": 1469.0,
+  "surface": 47.0,
+  "pieces": 3,
+  "chambres": null,
+  "cp": "75012",
+  "loc": [
+   48.84506,
+   2.40129
+  ],
+  "photos": [
+   "https://ldkyekfnemitggvkhzod.supabase.co/storage/v1/object/public/biens/a1783ac0-5ff9-42fd-be4b-08cf5541ea5e/1788181903884-pxl-20250604-184402769.jpg",
+   "https://ldkyekfnemitggvkhzod.supabase.co/storage/v1/object/public/biens/a1783ac0-5ff9-42fd-be4b-08cf5541ea5e/thumb-1788181912625-pxl-20250604-184607120.jpg",
+   "https://ldkyekfnemitggvkhzod.supabase.co/storage/v1/object/public/biens/a1783ac0-5ff9-42fd-be4b-08cf5541ea5e/thumb-1788181925653-pxl-20250604-184411540.jpg",
+   "https://ldkyekfnemitggvkhzod.supabase.co/storage/v1/object/public/biens/a1783ac0-5ff9-42fd-be4b-08cf5541ea5e/thumb-1788181975164-pxl-20250604-184454879-001.jpg"
+  ],
+  "description": "Dans un bel immeuble ancien, appartement 2-3 pièces composé d'un double séjour donnant sur balcon, salle à manger, cuisine indépendante équipée, chambre avec pl",
+  "id": "site:https://www.mk-immobilier.com/bien/2-3-pieces-47m-paris-75012-4283",
+  "source": "MK Immobilier",
+  "etage": 6,
+  "metro": "Picpus",
+  "proche": {
+   "nom": "Nation",
+   "km": 0.53
+  },
+  "incomplet": false,
+  "vu": "2026-12-07T16:41:39+00:00"
+ }
+]

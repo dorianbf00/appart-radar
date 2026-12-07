@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Appart Radar</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030303" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Appart Radar">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Même direction artistique que Watchlist : noir / blanc, Archivo étiré pour les titres, Inter pour le texte.
+   Une seule couleur d'accent : l'orange brique (les toits de Paris) = ce qui est À NOUS ou SÉLECTIONNÉ. */
+:root {
+  --bg: #ffffff; --ink: #030303; --gray: #6a6a6d; --hair: #d9d9db; --line: #6a6a6d; --card: #f4f4f2;
+  --accent: #FF4F1F; --accent-pale: #FF4F1F14; --on-accent: #ffffff; --ok: #0a8f4a; --down: #0a8f4a;
+  --display: "Archivo", "Arial Black", sans-serif; --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #030303; --ink: #f4f4f2; --gray: #a5a5a8; --hair: #29292b; --card: #121213; --accent-pale: #FF4F1F24; --ok: #3ddc84; --down: #3ddc84; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 var(--sans); }
+a { color: inherit; }
+button, select { font: inherit; color: inherit; cursor: pointer; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.display { font-family: var(--display); font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.01em; }
+
+/* En-tête */
+.masthead { padding-top: calc(16px + env(safe-area-inset-top)); }
+.kicker { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 500; color: var(--gray); text-transform: uppercase; letter-spacing: .02em; padding-bottom: 10px; }
+.title { background: var(--accent); color: var(--on-accent); text-align: center; margin: 0; padding: 8px 10px 4px; font-size: clamp(34px, 11vw, 76px); line-height: 1; }
+.sub { text-align: center; color: var(--gray); font-size: 13px; font-weight: 500; text-transform: uppercase; margin: 10px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+
+/* Barre collante : onglets + filtres */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+.tabs, .filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 10px 16px 0; }
+.filters { padding-bottom: 10px; align-items: center; }
+.tabs::-webkit-scrollbar, .filters::-webkit-scrollbar { display: none; }
+.chip { flex: none; border: 1px solid var(--hair); background: none; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.chip b { font-weight: 600; color: var(--gray); margin-left: 4px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip[aria-pressed="true"] b { color: inherit; opacity: .6; }
+.tabs .chip { font-family: var(--display); font-stretch: 110%; text-transform: uppercase; font-size: 13px; letter-spacing: .01em; }
+.tabs .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.sep { flex: none; width: 1px; align-self: stretch; background: var(--hair); margin: 2px 4px; }
+.filters select { border: 1px solid var(--hair); background: none; border-radius: 999px; padding: 6px 10px; font-size: 13px; font-weight: 600; flex: none; }
+.budget { flex: none; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.budget input { width: 120px; accent-color: var(--accent); }
+
+/* Cartes */
+.count { color: var(--gray); font-size: 12px; text-transform: uppercase; font-weight: 500; margin: 14px 0 8px; }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); padding-bottom: 60px; }
+.card { background: var(--card); display: flex; flex-direction: column; min-width: 0; }
+.card.gone { opacity: .45; }
+.card.out { opacity: .55; }
+.pics { position: relative; aspect-ratio: 4 / 3; background: var(--hair); display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.pics::-webkit-scrollbar { display: none; }
+.pics img { flex: none; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; pointer-events: none; }
+.pics-wrap { position: relative; }
+.badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 4px 8px; background: var(--bg); color: var(--ink); }
+.badge.new { background: var(--accent); color: var(--on-accent); }
+.badge.down { background: var(--down); color: #fff; }
+.badge.gem { background: var(--ink); color: var(--bg); }
+.gem-why { font-size: 13px; line-height: 1.45; background: var(--accent-pale); border-left: 3px solid var(--accent); padding: 8px 10px; }
+.gem-why b { font-weight: 700; }
+.nb { position: absolute; bottom: 8px; right: 8px; font-size: 11px; font-weight: 600; background: #030303aa; color: #fff; padding: 2px 7px; border-radius: 999px; pointer-events: none; }
+.body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.price .display { font-size: 28px; line-height: 1; }
+.price s { color: var(--gray); font-size: 14px; }
+.price small { color: var(--gray); font-size: 13px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; font-weight: 600; }
+.where { font-size: 13px; color: var(--gray); }
+.where strong { color: var(--ink); }
+.warn { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+.desc { font-size: 13px; color: var(--gray); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+.desc.open { -webkit-line-clamp: unset; }
+.actions { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; }
+.actions button { flex: 1; border: 1px solid var(--hair); background: var(--bg); padding: 8px 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.actions button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.actions a { flex: 1.2; text-align: center; text-decoration: none; background: var(--ink); color: var(--bg); padding: 9px 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.meta { font-size: 11px; color: var(--gray); text-transform: uppercase; display: flex; justify-content: space-between; }
+.empty { padding: 60px 0; text-align: center; color: var(--gray); }
+
+/* Onglet Autres sources */
+.sources { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); padding: 16px 0 60px; }
+.src { background: var(--card); padding: 16px; text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
+.src .display { font-size: 22px; }
+.src p { margin: 0; font-size: 13px; color: var(--gray); }
+.src span { margin-top: auto; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="masthead wrap">
+  <div class="kicker"><span id="maj"></span><span id="tot"></span></div>
+  <h1 class="title display">Appart Radar</h1>
+  <p class="sub" id="crit"></p>
+</header>
+<nav class="bar">
+  <div class="wrap">
+    <div class="tabs" id="tabs"></div>
+    <div class="filters" id="filters"></div>
+  </div>
+</nav>
+<main class="wrap" id="main"></main>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const euro = (n) => n == null ? '?' : Math.round(n).toLocaleString('fr-FR') + ' €';
+const NEW_HOURS = 48;
+
+// Statuts : favori / visite / non. Pour l'instant gardés sur ce téléphone (partage à deux : étape suivante).
+const STORE = 'appart-radar:statuts';
+const statuts = JSON.parse(localStorage.getItem(STORE) || '{}');
+const saveStatuts = () => localStorage.setItem(STORE, JSON.stringify(statuts));
+
+const TABS = [
+  ['toutes', 'Toutes'], ['pepites', '✦ Pépites'], ['nouvelles', 'Nouvelles'], ['favori', '♥ Favoris'], ['visite', 'À visiter'], ['non', 'Écartées'], ['sources', 'Autres sources'],
+];
+const state = { tab: 'toutes', arr: new Set(), tri: 'recent', loyerMax: null, proches: false };
+
+const ads = DATA.annonces.map((a) => ({ ...a, m2: a.loyer && a.surface ? a.loyer / a.surface : null }));
+const isNew = (a) => !a.parti && Date.now() - new Date(a.vu) < NEW_HOURS * 3600e3;
+const maxLoyer = Math.ceil(Math.max(...ads.map((a) => a.loyer || 0), 1000) / 100) * 100;
+state.loyerMax = DATA.criteres.loyerMax || maxLoyer;
+
+function ago(iso) {
+  const h = (Date.now() - new Date(iso)) / 3600e3;
+  if (h < 1) return "à l'instant";
+  if (h < 24) return `il y a ${Math.round(h)} h`;
+  const d = Math.round(h / 24);
+  return d === 1 ? 'hier' : `il y a ${d} j`;
+}
+
+function header() {
+  $('#maj').textContent = 'Mis à jour ' + ago(DATA.genere);
+  $('#tot').textContent = ads.filter((a) => !a.parti).length + ' annonces en ligne';
+  const c = DATA.criteres;
+  $('#crit').textContent = `Location · ${c.chambresMin} chambres · ${c.surfaceMin} m² et + · pas de rez-de-chaussée` + (c.loyerMax ? ` · ${euro(c.loyerMax)} max` : '');
+}
+
+function inTab(a, tab) {
+  const s = statuts[a.id];
+  if (tab === 'toutes') return s !== 'non' && !a.pepite;
+  if (tab === 'pepites') return s !== 'non' && !!a.pepite;
+  if (tab === 'nouvelles') return isNew(a) && s !== 'non';
+  return s === tab;
+}
+
+function bar() {
+  $('#tabs').innerHTML = TABS.map(([k, l]) => {
+    const n = k === 'sources' ? '' : `<b>${ads.filter((a) => inTab(a, k)).length}</b>`;
+    return `<button class="chip" data-tab="${k}" aria-pressed="${state.tab === k}">${l}${n}</button>`;
+  }).join('');
+  if (state.tab === 'sources') { $('#filters').innerHTML = ''; return; }
+  const arrs = DATA.arrondissements.filter((z) => ads.some((a) => a.cp === z.cp));
+  $('#filters').innerHTML =
+    `<select id="tri" aria-label="Trier">
+      ${[['recent', 'Plus récentes'], ['prix', 'Moins chères'], ['m2', '€/m² le plus bas'], ['surface', 'Plus grandes'], ['proche', 'Plus près de nos quartiers']]
+        .map(([k, l]) => `<option value="${k}" ${state.tri === k ? 'selected' : ''}>${l}</option>`).join('')}
+    </select>
+    <label class="budget">≤ <input type="range" id="loyer" min="1000" max="${maxLoyer}" step="50" value="${state.loyerMax}"><span id="loyerv">${euro(state.loyerMax)}</span></label>
+    <span class="sep"></span>
+    ${arrs.map((z) => `<button class="chip" data-arr="${z.cp}" aria-pressed="${state.arr.has(z.cp)}">${z.nom}</button>`).join('')}`;
+}
+
+function card(a) {
+  const s = statuts[a.id];
+  const badges = [
+    isNew(a) && '<span class="badge new">Nouveau</span>',
+    a.pepite && '<span class="badge gem">✦ Pépite</span>',
+    a.baisse && '<span class="badge down">Baisse</span>',
+    a.parti && '<span class="badge">Plus en ligne</span>',
+    a.particulier && '<span class="badge">Particulier</span>',
+    a.incomplet && '<span class="badge">Infos incomplètes</span>',
+    a.secteur_inconnu && '<span class="badge">Secteur à vérifier</span>',
+  ].filter(Boolean).join('');
+  const pics = a.photos.length ? a.photos.map((u, i) => `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer"${i ? '' : ''}>`).join('') : '';
+  const etage = a.etage === 'rdc-sureleve' ? 'RDC surélevé' : a.etage == null ? 'Étage ?' : a.etage === 1 ? '1er étage' : `${a.etage}e étage`;
+  const facts = [
+    a.surface && `${Math.round(a.surface)} m²`,
+    a.pieces && `${a.pieces} p.`,
+    a.chambres && `${a.chambres} ch.`,
+    etage,
+    a.ascenseur && 'Ascenseur',
+    a.balcon && 'Balcon',
+    a.meuble && 'Meublé',
+    a.dpe && `DPE ${a.dpe}`,
+  ].filter(Boolean).map((f) => `<span>${esc(f)}</span>`).join('');
+  const arr = DATA.arrondissements.find((z) => z.cp === a.cp);
+  const near = a.proche ? ` · ${a.proche.approx ? 'agence ' : ''}${a.proche.km < 0.15 ? 'à' : `à ${Math.round(a.proche.km * 1000 / 50) * 50} m de`} <strong>${esc(a.proche.nom)}</strong>` : '';
+  const aussi = (a.aussi || []).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>`).join(', ');
+  const btn = (k, l) => `<button data-id="${esc(a.id)}" data-st="${k}" aria-pressed="${s === k}">${l}</button>`;
+  return `<article class="card${a.parti ? ' gone' : ''}${s === 'non' ? ' out' : ''}">
+    <div class="pics-wrap"><div class="pics">${pics}</div>
+      <div class="badges">${badges}</div>${a.photos.length > 1 ? `<span class="nb">${a.photos.length} photos</span>` : ''}</div>
+    <div class="body">
+      <div class="price"><span class="display">${euro(a.loyer)}</span>${a.baisse ? `<s>${euro(a.baisse)}</s>` : ''}<small>${a.loyer ? 'CC' : 'loyer à vérifier'}${a.m2 ? ` · ${Math.round(a.m2)} €/m²` : ''}</small></div>
+      <div class="facts">${facts}</div>
+      <div class="where">${esc(arr ? arr.nom : a.cp)}${a.secteur ? ` · ${esc(a.secteur)}` : ''}${near}</div>
+      ${a.etage === 'rdc-sureleve' ? '<div class="warn">⚠ Rez-de-chaussée surélevé</div>' : ''}
+      ${a.pepite ? `<div class="gem-why"><b>Pourquoi on la montre :</b> ${a.pepite.atouts.map(esc).join(' · ')}<br><b>Mais :</b> ${a.pepite.ecarts.map(esc).join(' · ')}</div>` : ''}
+      ${a.description ? `<div class="desc">${esc(a.description)}</div>` : ''}
+      <div class="actions">${btn('favori', '♥')}${btn('visite', 'Visiter')}${btn('non', 'Non')}<a href="${esc(a.url)}" target="_blank" rel="noopener">Voir ↗</a></div>
+      <div class="meta"><span>${esc(a.source)}${aussi ? ` · aussi chez ${aussi}` : ''}${a.honoraires ? ` · honoraires ${euro(a.honoraires)}` : ''}</span><span>Vue ${ago(a.vu)}</span></div>
+    </div>
+  </article>`;
+}
+
+function sources() {
+  const cps = DATA.arrondissements.map((z) => z.cp);
+  const lbc = 'https://www.leboncoin.fr/recherche?category=10&locations=' + cps.map((c) => `Paris_${c}`).join(',') + `&real_estate_type=2&rooms=3-max&square=${DATA.criteres.surfaceMin}-max`;
+  const list = [
+    ['Jinka', 'Regroupe SeLoger, PAP, Logic-Immo… Vos alertes y restent la meilleure veille des gros portails.', 'https://www.jinka.fr/'],
+    ['Leboncoin', 'Bloque les robots : recherche déjà réglée sur nos arrondissements, T3, 40 m² et +.', lbc],
+    ['PAP', 'Particulier à particulier : pas de frais d\'agence.', 'https://www.pap.fr/annonce/location-appartement-paris-75-g439-3-pieces'],
+    ['SeLoger', 'Le plus gros portail d\'agences.', 'https://www.seloger.com/'],
+    ['Bien\'ici (carte)', 'Déjà intégré ici, mais la carte aide à repérer les rues.', 'https://www.bienici.com/recherche/location/paris-75000/appartement/3-pieces-et-plus'],
+  ];
+  return `<div class="sources">${list.map(([n, p, u]) => `<a class="src" href="${esc(u)}" target="_blank" rel="noopener"><span class="display" style="color:var(--ink);font-size:22px;margin:0">${esc(n)}</span><p>${esc(p)}</p><span>Ouvrir ↗</span></a>`).join('')}</div>`;
+}
+
+function render() {
+  bar();
+  if (state.tab === 'sources') { $('#main').innerHTML = sources(); return; }
+  let list = ads.filter((a) => inTab(a, state.tab) && (!a.loyer || a.loyer <= state.loyerMax || (a.pepite && state.loyerMax >= (DATA.criteres.loyerMax || 0))) && (!state.arr.size || state.arr.has(a.cp)));
+  const by = {
+    recent: (a, b) => (!!a.parti - !!b.parti) || (b.vu > a.vu ? 1 : b.vu < a.vu ? -1 : 0),
+    prix: (a, b) => (a.loyer ?? 1e9) - (b.loyer ?? 1e9),
+    m2: (a, b) => (a.m2 ?? 1e9) - (b.m2 ?? 1e9),
+    surface: (a, b) => (b.surface ?? 0) - (a.surface ?? 0),
+    proche: (a, b) => (a.proche?.km ?? 9) - (b.proche?.km ?? 9),
+  }[state.tri];
+  list.sort(by);
+  $('#main').innerHTML = `<p class="count">${list.length} annonce${list.length > 1 ? 's' : ''}</p>` +
+    (list.length ? `<div class="grid">${list.map(card).join('')}</div>` : '<p class="empty">Rien ici pour l\'instant.</p>');
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-tab],[data-arr],[data-st],.desc');
+  if (!t) return;
+  if (t.dataset.tab) { state.tab = t.dataset.tab; window.scrollTo({ top: 0 }); }
+  else if (t.dataset.arr) { state.arr.has(t.dataset.arr) ? state.arr.delete(t.dataset.arr) : state.arr.add(t.dataset.arr); }
+  else if (t.dataset.st) {
+    const { id, st } = t.dataset;
+    statuts[id] === st ? delete statuts[id] : (statuts[id] = st);
+    saveStatuts();
+  } else { t.classList.toggle('open'); return; }
+  const y = window.scrollY; render(); window.scrollTo({ top: y });
+});
+document.addEventListener('change', (e) => { if (e.target.id === 'tri') { state.tri = e.target.value; render(); } });
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'loyer') return;
+  state.loyerMax = +e.target.value; $('#loyerv').textContent = euro(state.loyerMax);
+  clearTimeout(window._t); window._t = setTimeout(() => { const y = window.scrollY; render(); window.scrollTo({ top: y }); $('#loyer').focus(); }, 150);
+});
+
+header();
+render();
+</script>
+</body>
+</html>

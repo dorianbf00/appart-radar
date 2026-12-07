@@ -1,0 +1,12 @@
+{
+  "name": "Appart Radar",
+  "short_name": "Appart",
+  "description": "Nos locations T3 dans l'est parisien, mises à jour toutes les heures",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#FF4F1F",
+  "lang": "fr",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
