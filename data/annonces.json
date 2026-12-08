@@ -1,5 +1,50 @@
 [
  {
+  "url": "https://www.inli.fr/location-appartement-paris-75020/PRV-056525",
+  "titre": "Appartement 53m² à louer à PARIS (75020) | In'li",
+  "loyer": 1415.0,
+  "surface": 53.0,
+  "pieces": 2,
+  "chambres": 1,
+  "cp": "75020",
+  "loc": [
+   48.859357,
+   2.408048
+  ],
+  "photos": [
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056525/4214-FO-Photos%20-%20PARIS%2061IGH-Giralda-Vitruve-Paris-61-118-ok-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056525/4214-FO-Photos%20-%20PARIS%2061IMGP9073-compressed.JPG",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056525/4214-FO-Photos%20-%20PARIS%2061Vitruve%20I-compressed.JPG",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056525/4-square-vitruve-056525_00001-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056525/4-square-vitruve-056525_00002-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056525/4-square-vitruve-056525_00003-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056525/4-square-vitruve-056525_00004-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056525/4-square-vitruve-056525_00005-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056525/4-square-vitruve-056525_00006-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056525/4-square-vitruve-056525_00009-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056525/4-square-vitruve-056525_00011-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056525/4-square-vitruve-056525_00013-compressed.jpg"
+  ],
+  "description": "Location appartement 53m² à prix maîtrisé à PARIS (75020). Loyer : 1 415€ CC. Parking disponible, Gardien, Ascenseur. Réservé salariés secteur privé. Visite virtuelle & candidature en ligne.",
+  "id": "site:https://www.inli.fr/location-appartement-paris-75020/PRV-056525",
+  "source": "in'li",
+  "etage": 33,
+  "proche": {
+   "nom": "Gambetta",
+   "km": 0.94
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "T2 de 53 m² (assez grand pour un bureau ou une 2e chambre ?)"
+   ],
+   "atouts": [
+    "27 €/m², bien sous les prix du quartier"
+   ]
+  },
+  "vu": "2026-12-08T12:21:39+00:00"
+ },
+ {
   "id": "bienici:ladresse-1-13209252",
   "source": "Bien'ici",
   "url": "https://www.bienici.com/annonce/ladresse-1-13209252",
