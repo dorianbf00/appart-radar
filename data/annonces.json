@@ -1,5 +1,55 @@
 [
  {
+  "id": "bienici:ladresse-1-13209252",
+  "source": "Bien'ici",
+  "url": "https://www.bienici.com/annonce/ladresse-1-13209252",
+  "titre": "2 pièces 49M² / CHARENTON-LE-PONT",
+  "loyer": 170,
+  "charges": 170,
+  "surface": 56,
+  "pieces": 2,
+  "chambres": 1,
+  "etage": 1,
+  "ascenseur": null,
+  "meuble": null,
+  "balcon": null,
+  "dpe": "F",
+  "honoraires": null,
+  "particulier": false,
+  "cp": "75012",
+  "secteur": "Bercy",
+  "proche": {
+   "nom": "Nation",
+   "km": 1.17
+  },
+  "loc": [
+   48.838685385401185,
+   2.3894784279575085
+  ],
+  "photos": [
+   "https://file.bienici.com/photo/ladresse-1-13209252_media.immo-facile.com_office7_ladresseparis12_091222_catalog_images_pr_web_1_3_2_0_9_2_5_2_13209252a.jpg_DATEMAJ_16_03_2025-20_50_10",
+   "https://file.bienici.com/photo/ladresse-1-13209252_media.immo-facile.com_office7_ladresseparis12_091222_catalog_images_pr_web_1_3_2_0_9_2_5_2_13209252b.jpg_DATEMAJ_16_03_2025-20_50_10",
+   "https://file.bienici.com/photo/ladresse-1-13209252_media.immo-facile.com_office7_ladresseparis12_091222_catalog_images_pr_web_1_3_2_0_9_2_5_2_13209252c.jpg_DATEMAJ_16_03_2025-20_50_11",
+   "https://file.bienici.com/photo/ladresse-1-13209252_media.immo-facile.com_office7_ladresseparis12_091222_catalog_images_pr_web_1_3_2_0_9_2_5_2_13209252d.jpg_DATEMAJ_16_03_2025-20_50_11",
+   "https://file.bienici.com/photo/ladresse-1-13209252_media.immo-facile.com_office7_ladresseparis12_091222_catalog_images_pr_web_1_3_2_0_9_2_5_2_13209252e.jpg_DATEMAJ_16_03_2025-20_50_11",
+   "https://file.bienici.com/photo/ladresse-1-13209252_media.immo-facile.com_office7_ladresseparis12_091222_catalog_images_pr_web_1_3_2_0_9_2_5_2_13209252f.jpg_DATEMAJ_16_03_2025-20_50_12",
+   "https://file.bienici.com/photo/ladresse-1-13209252_media.immo-facile.com_office7_ladresseparis12_091222_catalog_images_pr_web_1_3_2_0_9_2_5_2_13209252g.jpg_DATEMAJ_16_03_2025-20_50_12",
+   "https://file.bienici.com/photo/ladresse-1-13209252_media.immo-facile.com_office7_ladresseparis12_091222_catalog_images_pr_web_1_3_2_0_9_2_5_2_13209252h.jpg_DATEMAJ_16_03_2025-20_50_13"
+  ],
+  "description": "Rue de Paris, à proximité du métro Liberté (Ligne 8 - à une station de Paris) et du bois de Vincennes. Proche de tout commerce.<br>Dans un immeuble semi récent, nous vous proposons en étage ce beau 2 pièces de 49M² entièrement rénové, comprenant une entrée, une salle de séjour de 17m², une chambre de 10m² sur cour, une cuisine équipée, une salle de bain, un WC séparé et un balcon. <br>Plan optimisé pour ce bien idéalement situé!<br>Une cave et un emplacement de parking sont loués avec l'appartement.<br>Chauffage collectif.<br>A visiter sans tarder !",
+  "publie": "2026-12-08T07:40:54.428Z",
+  "pepite": {
+   "ecarts": [
+    "T2 de 56 m² (assez grand pour un bureau ou une 2e chambre ?)"
+   ],
+   "atouts": [
+    "3 €/m², bien sous les prix du quartier",
+    "grand : 56 m²"
+   ]
+  },
+  "vu": "2026-12-08T08:40:43+00:00"
+ },
+ {
   "id": "foncia:331705174",
   "source": "Foncia",
   "url": "https://fr.foncia.com/location/paris-75019/appartement/331705174.htm",
