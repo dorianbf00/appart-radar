@@ -35,10 +35,8 @@ def _txt(s):
 
 
 def _num(s):
-    try:
-        return float(re.sub(r"[\s  .]", "", s).replace(",", "."))
-    except ValueError:
-        return None
+    from sources import num
+    return num(s)
 
 
 def _site(sender, url):

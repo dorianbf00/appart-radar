@@ -29,7 +29,12 @@ def get(url, timeout=20, limit=2_000_000):
 
 
 def num(s):
-    s = re.sub(r"[\s  .]", "", s).replace(",", ".")
+    s = re.sub(r"[\s\u00a0\u202f]", "", s)
+    m = re.fullmatch(r"([\d.,]*?)[.,](\d{1,2})", s)  # « 83.00 », « 2 730,50 » : décimales
+    if m:
+        s = re.sub(r"[.,]", "", m.group(1)) + "." + m.group(2)
+    else:  # « 1.500 », « 1,500 » : séparateurs de milliers
+        s = re.sub(r"[.,]", "", s)
     try:
         return float(s)
     except ValueError:
@@ -75,7 +80,6 @@ DETAIL = re.compile(r"(annonce|bien|propriete|property|detail|fiche|location-|/l
 NOT_DETAIL = re.compile(r"(mettre|confier|gestion-locative|estim|vendre|achat|acheter|contact|agence|equipe|blog|actualit|mentions|cookies|"
                         r"recrut|honoraires|faq|login|compte|favoris|alerte|\.pdf|\.jpg|\.png|\.css|\.js\b|mailto:|tel:|javascript:|#|page=|/page/|tri=|sort=|lang=)", re.I)
 
-NOMBRES = {"une": 1, "un": 1, "deux": 2, "trois": 3, "quatre": 4}
 
 
 def foncia(arrondissements):
@@ -187,7 +191,8 @@ def lire_fiche(url, html):
 
     # L'adresse de la page donne souvent le prix (« ...-881-00-euros-cc ») : plus fiable que le reste de la page
     upath = re.sub(r"(\d) 00 euros", r"\1 euros", path)
-    loyer = premier([PRIX + r"\s*(?:cc|c\.c\.|charges comprises|/\s*mois|par mois|mensuel|hc)",
+    loyer = premier([r"(?<![\d.,])(\d{1,2}[\s\u00a0\u202f.]?\d{3}(?:,\d+)?)\s*(?:€|euros?)\s*(?:/\s*mois\s*|par mois\s*)?(?:cc|c\.c\.|charges comprises)",
+                     PRIX + r"\s*(?:cc|c\.c\.|charges comprises|/\s*mois|par mois|mensuel|hc)",
                      r"loyer(?: mensuel)?(?: charges comprises| cc)?\s*:?\s*" + PRIX], [title, upath, desc, main[:6000]], 400, 8000) \
         or premier([PRIX], [title, upath, desc, main[:3000]], 400, 8000)
     m = re.search(r"\b(\d{3,4}) euros\b", upath)
@@ -240,13 +245,65 @@ def lire_fiche(url, html):
     }
 
 
+
+# Grands réseaux : leurs pages de recherche sont lisibles. {cp} = chaque code postal de nos arrondissements.
+# « lien » repère les fiches ; on écarte d'avance, d'après l'adresse de la fiche, les autres arrondissements et les studios.
+RESEAUX = [
+    {"nom": "Century 21", "pages": ["https://www.century21.fr/annonces/location-appartement/cp-{cp}/"],
+     "lien": r"/trouver_logement/detail/\d+/"},
+    {"nom": "Laforêt", "pages": ["https://www.laforet.com/ville/location-appartement-paris-75000",
+                                  "https://www.laforet.com/ville/location-appartement-paris-75000?page=2",
+                                  "https://www.laforet.com/ville/location-appartement-paris-75000?page=3"],
+     "lien": r"https://www\.laforet\.com/agence-immobiliere/[^\"'/]+/louer/[^\"'/]+/appartement-[^\"'/\\]+"},
+    {"nom": "Citya", "pages": ["https://www.citya.com/annonces/location/appartement/paris-75"],
+     "lien": r"https://www\.citya\.com/annonces/location/appartement/paris-[^\"'/]+/[A-Z0-9-]+"},
+    {"nom": "Guy Hoquet", "pages": ["https://www.guy-hoquet.com/recherche/location?cp={cp}"],
+     "lien": r"/agence/[^\"'\\]+/location/appartement-[^\"'\\]+"},
+    {"nom": "L'Adresse", "pages": ["https://www.ladresse.com/recherche/location/appartement/paris-{cp}"],
+     "lien": r"/annonce/location/appartement/paris-750\d\d/\d+"},
+]
+
+
+def garder_lien(url, cps):
+    """D'après l'adresse seule : hors de nos arrondissements ou studio -> inutile d'ouvrir la fiche."""
+    u = url.lower()
+    m = re.search(r"\b(750\d\d)\b", u) or re.search(r"paris-(\d{1,2})(?:e|er|eme)?(?:-arrondissement)?\b", u)
+    if m:
+        cp = m.group(1) if len(m.group(1)) == 5 else f"750{int(m.group(1)):02d}"
+        if cp not in cps:
+            return False
+    elif re.search(r"/louer/[^/]+/", u) and "paris" not in u:
+        return False  # Laforêt : ville hors Paris
+    m = re.search(r"(\d+)-pi[eè]ces?", u)
+    return not (m and int(m.group(1)) < 2)
+
+
+def liens_reseau(src, cps):
+    liens = []
+    for modele in src["pages"]:
+        for page in ([modele.format(cp=cp) for cp in cps] if "{cp}" in modele else [modele]):
+            try:
+                page_url, html = get(page)
+            except Exception:
+                continue
+            for l in re.findall(src["lien"], html):
+                u = urllib.parse.urljoin(page_url, H.unescape(l)).split("#")[0]
+                if u not in liens and garder_lien(u, cps):
+                    liens.append(u)
+            time.sleep(0.3)
+    return liens
+
+
 def lire_site(src, cache):
     """Page « nos locations » d'un site -> fiches (nouvelles lues, anciennes reprises du cache)."""
-    try:
-        page_url, html = get(src["annonces"])
-    except Exception as e:
-        return src, [], f"page inaccessible ({type(e).__name__})"
-    liens = liens_fiches(page_url, html)
+    if src.get("pages"):
+        liens = liens_reseau(src, src["cps"])
+    else:
+        try:
+            page_url, html = get(src["annonces"])
+        except Exception as e:
+            return src, [], f"page inaccessible ({type(e).__name__})"
+        liens = liens_fiches(page_url, html)
     fiches = []
     for u in liens:
         if u in cache:
@@ -281,9 +338,9 @@ def sites_lisibles():
     return out
 
 
-def collecter_sites(log=print):
+def collecter_sites(cps=(), log=print):
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
-    sites = sites_lisibles()
+    sites = [dict(r, type="reseau", cps=list(cps)) for r in RESEAUX] + sites_lisibles()
     res = []
     with cf.ThreadPoolExecutor(10) as ex:
         for src, fiches, msg in ex.map(lambda s: lire_site(s, cache), sites):

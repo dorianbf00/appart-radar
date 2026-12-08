@@ -88,6 +88,89 @@
    "modele": "immo-facile",
    "integre": false,
    "note": "Logiciel immo-facile : sans doute déjà sur Bien'ici."
+  },
+  {
+   "nom": "Century 21 (tout le réseau)",
+   "type": "reseau",
+   "secteur": "10e, 11e, 19e, 20e, 3e, 12e",
+   "site": "https://www.century21.fr",
+   "annonces": "https://www.century21.fr/annonces/location-appartement/cp-75011/",
+   "lecture": "ok",
+   "modele": "reseau",
+   "integre": true,
+   "note": "Pages de recherche du réseau, fiches lues une à une."
+  },
+  {
+   "nom": "Laforêt (tout le réseau)",
+   "type": "reseau",
+   "secteur": "10e, 11e, 19e, 20e, 3e, 12e",
+   "site": "https://www.laforet.com",
+   "annonces": "https://www.laforet.com/ville/location-appartement-paris-75000",
+   "lecture": "ok",
+   "modele": "reseau",
+   "integre": true,
+   "note": "Pages de recherche du réseau, fiches lues une à une."
+  },
+  {
+   "nom": "Citya (tout le réseau)",
+   "type": "reseau",
+   "secteur": "10e, 11e, 19e, 20e, 3e, 12e",
+   "site": "https://www.citya.com",
+   "annonces": "https://www.citya.com/annonces/location/appartement/paris-75",
+   "lecture": "ok",
+   "modele": "reseau",
+   "integre": true,
+   "note": "Pages de recherche du réseau, fiches lues une à une."
+  },
+  {
+   "nom": "Guy Hoquet (tout le réseau)",
+   "type": "reseau",
+   "secteur": "10e, 11e, 19e, 20e, 3e, 12e",
+   "site": "https://www.guy-hoquet.com",
+   "annonces": "https://www.guy-hoquet.com/recherche/location?cp=75011",
+   "lecture": "ok",
+   "modele": "reseau",
+   "integre": true,
+   "note": "Pages de recherche du réseau, fiches lues une à une."
+  },
+  {
+   "nom": "L'Adresse (tout le réseau)",
+   "type": "reseau",
+   "secteur": "10e, 11e, 19e, 20e, 3e, 12e",
+   "site": "https://www.ladresse.com",
+   "annonces": "https://www.ladresse.com/recherche/location/appartement/paris-75011",
+   "lecture": "ok",
+   "modele": "reseau",
+   "integre": true,
+   "note": "Pages de recherche du réseau, fiches lues une à une."
+  },
+  {
+   "nom": "Stéphane Plaza Immobilier",
+   "type": "reseau",
+   "lecture": "js",
+   "integre": false,
+   "note": "Recherche en JavaScript : non lisible, annonces reprises en grande partie par Bien'ici."
+  },
+  {
+   "nom": "ERA Immobilier",
+   "type": "reseau",
+   "lecture": "js",
+   "integre": false,
+   "note": "Recherche en JavaScript : non lisible, annonces reprises en grande partie par Bien'ici."
+  },
+  {
+   "nom": "Nestenn",
+   "type": "reseau",
+   "lecture": "js",
+   "integre": false,
+   "note": "Recherche en JavaScript : non lisible, annonces reprises en grande partie par Bien'ici."
+  },
+  {
+   "nom": "Nexity",
+   "type": "reseau",
+   "lecture": "js",
+   "integre": false,
+   "note": "Recherche en JavaScript : non lisible, annonces reprises en grande partie par Bien'ici."
   }
  ],
  "agences": [

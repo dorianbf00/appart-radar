@@ -47,7 +47,8 @@
     "grand : 56 m²"
    ]
   },
-  "vu": "2026-12-08T08:40:43+00:00"
+  "vu": "2026-12-08T09:25:32+00:00",
+  "parti": "2026-12-08T09:27:31+00:00"
  },
  {
   "id": "foncia:331705174",
@@ -83,7 +84,35 @@
    "km": 0.66
   },
   "incomplet": false,
-  "vu": "2026-12-07T21:41:05+00:00"
+  "vu": "2026-12-08T09:25:32+00:00"
+ },
+ {
+  "url": "https://www.century21.fr/trouver_logement/detail/17156495916/",
+  "titre": "Appartement F3 à louer - 3 pièces - 40,63 m2 - Paris - 75020 - ILE-DE-FRANCE",
+  "loyer": 1228.03,
+  "surface": 40.63,
+  "pieces": 3,
+  "chambres": 2,
+  "cp": "75020",
+  "loc": [
+   48.86343,
+   2.40883
+  ],
+  "photos": [
+   "https://www.century21.fr/imagesBien/s3/202/2868/c21_202_2868_7115_8_04699DBE-B69C-4461-8F4B-360859CB325D.jpg"
+  ],
+  "description": "**À découvrir sans tarder  Appartement meublé 3 pièces à proximité du métro Porte de Bagnolet !**À seulement 450 mètres du métro Porte de Bagnolet, venez découvrir cet agréable appartement 3 pièces meublé, idéalement agencé et offrant un cadre de vie pratique et confortable.Situé au deuxième étage d'une charmante copropriété, ce logement entièrement meublé se compose d'un lumineux séjour, d'une cuisine aménagée et équipée, de deux chambres disposant de rangements ainsi que d'une salle d'eau avec WC.Grâce à sa configuration et à ses deux chambres indépendantes, cet appartement conviendra aussi bien à un couple, à une petite famille qu'à des actifs souhaitant partager leur logement en colocation.Son emplacement privilégié, son agencement fonctionnel et sa proximité des transports en font une belle opportunité à ne pas manquer !Location meublée  Colocation acceptée.Alors, que vous soyez seul, à deux ou à la recherche d'une colocation, posez vos valises et venez le découvrir !",
+  "id": "site:https://www.century21.fr/trouver_logement/detail/17156495916/",
+  "source": "Century 21",
+  "etage": null,
+  "metro": "Porte De Bagnolet",
+  "proche": {
+   "nom": "Gambetta",
+   "km": 0.78
+  },
+  "meuble": true,
+  "incomplet": false,
+  "vu": "2026-12-08T09:25:32+00:00"
  },
  {
   "id": "bienici:ag922145-561512789",
@@ -265,7 +294,8 @@
   ],
   "photos": [
    "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056205/Capture%20d%E2%80%99%C3%A9cran%202023-08-02%20170712-compressed.jpg",
-   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056410/1%20IGH%20Giralda%2C%20Vitruve-Paris%2061%20109-compressed.jpg"
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20251606/A.IMGP1515-compressed.JPG",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056216/4214-FO-Photos%20-%20PARIS%2061IGH-Giralda-Vitruve-Paris-61-118-ok-compressed.jpg"
   ],
   "description": "Location appartement 52m² à prix maîtrisé à PARIS (75020). Loyer : 1 385€ CC. Parking disponible, Gardien, Ascenseur. Réservé salariés secteur privé. Visite virtuelle & candidature en ligne.",
   "id": "site:https://www.inli.fr/location-appartement-paris-75020/PRV-056205",

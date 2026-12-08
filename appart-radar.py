@@ -92,8 +92,9 @@ def exclusion(ad):
     """Raison d'écarter l'annonce (coloc, bail court…), ou None."""
     txt = f"{ad.get('title') or ''} {ad.get('description') or ''}"
     for raison, rx in EXCLUSIONS:
-        m = rx.search(txt)
-        if m:
+        for m in rx.finditer(txt):
+            if re.match(r"\s*[:|?]", txt[m.end():]) or re.search(r"(?:guide|conseils?|article|faq|tout savoir)\W*$", txt[max(0, m.start() - 40):m.start()], re.I):
+                continue  # titre d'un article du site (« Bail étudiant : bien choisir »), pas l'annonce
             return raison, txt[max(0, m.start() - 30): m.end() + 30].replace("\n", " ")
     return None
 
@@ -206,6 +207,8 @@ def keep(a):
         return False
     if c.get("loyerMax") and a["loyer"] and a["loyer"] > c["loyerMax"]:
         return False
+    if a["loyer"] and a["loyer"] < 400:  # loyer manifestement faux (parking, erreur de saisie)
+        return False
     arr = next((z for z in CONFIG["arrondissements"] if z["cp"] == a["cp"]), None)
     if not arr:
         return False
@@ -222,7 +225,7 @@ def pepite(a):
     """Hors critères stricts mais intéressante : renvoie les raisons (affichées dans l'app), sinon None.
     Jamais pour un rez-de-chaussée, une coloc ou un bail court (critères éliminatoires)."""
     c, pp = CONFIG["criteres"], CONFIG.get("pepites")
-    if not pp or a["exclu"] or a["etage"] == "rdc" or not a.get("loyer") or not a.get("surface"):
+    if not pp or a["exclu"] or a["etage"] == "rdc" or not a.get("loyer") or a["loyer"] < 400 or not a.get("surface"):
         return None
     if not any(z["cp"] == a["cp"] for z in CONFIG["arrondissements"]):
         return None
@@ -280,7 +283,7 @@ def main():
         print(f"Foncia : erreur {e!r}")
     try:
         print("Sites d'agences et bailleurs :")
-        s_ = [completer(a) for a in sources.collecter_sites()]
+        s_ = [completer(a) for a in sources.collecter_sites([z["cp"] for z in CONFIG["arrondissements"]])]
         print(f"   -> {len(s_)} fiches de location lues")
         every += s_
     except Exception as e:
