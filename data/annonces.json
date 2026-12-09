@@ -1,5 +1,47 @@
 [
  {
+  "url": "https://www.inli.fr/location-appartement-paris-75019/PRV-331713",
+  "titre": "Appartement 55.28m² à louer à PARIS (75019) | In'li",
+  "loyer": 1555.0,
+  "surface": 55.28,
+  "pieces": 1,
+  "chambres": null,
+  "cp": "75019",
+  "loc": [
+   48.890418,
+   2.386123
+  ],
+  "photos": [
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20331713/20220729_122334-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20331713/20220729_122343-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20331713/20220729_122409-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20331713/20220729_122415-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20331713/20220729_122520-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20331713/20220729_122554-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20331713/20220729_122615-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20331713/331713-compressed.jpg"
+  ],
+  "description": "Location appartement 55.28m² à prix maîtrisé à PARIS (75019). Loyer : 1 555€ CC. Gardien, Ascenseur. Réservé salariés secteur privé. Visite virtuelle & candidature en ligne.",
+  "id": "site:https://www.inli.fr/location-appartement-paris-75019/PRV-331713",
+  "source": "in'li",
+  "etage": 1,
+  "proche": {
+   "nom": "Ourcq",
+   "km": 0.39
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "T2 de 55 m² (assez grand pour un bureau ou une 2e chambre ?)",
+    "55 € au-dessus du budget"
+   ],
+   "atouts": [
+    "grand : 55 m²"
+   ]
+  },
+  "vu": "2026-12-09T19:27:37+00:00"
+ },
+ {
   "id": "bienici:laforet-immo-facile-53063289",
   "source": "Bien'ici",
   "url": "https://www.bienici.com/annonce/laforet-immo-facile-53063289",
