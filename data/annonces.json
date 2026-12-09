@@ -1,5 +1,56 @@
 [
  {
+  "id": "bienici:laforet-immo-facile-53063289",
+  "source": "Bien'ici",
+  "url": "https://www.bienici.com/annonce/laforet-immo-facile-53063289",
+  "titre": "Appartement Paris 2 pièce(s) 59.05 m2",
+  "loyer": 1630,
+  "charges": 90,
+  "surface": 59.05,
+  "pieces": 2,
+  "chambres": 1,
+  "etage": 5,
+  "ascenseur": true,
+  "meuble": false,
+  "balcon": null,
+  "dpe": "E",
+  "honoraires": 893.42,
+  "particulier": false,
+  "cp": "75012",
+  "secteur": "Bel-Air - Nord",
+  "proche": {
+   "nom": "Nation",
+   "km": 0.53
+  },
+  "loc": [
+   48.84674605718035,
+   2.40272497746755
+  ],
+  "photos": [
+   "https://file.bienici.com/photo/laforet-immo-facile-53063289_media.immo-facile.com_office6_laforet_paris11voltaire_catalog_images_pr_p_5_3_0_6_3_2_8_9_53063289a.jpg_DATEMAJ_09_12_2026-10_37_27",
+   "https://file.bienici.com/photo/laforet-immo-facile-53063289_media.immo-facile.com_office6_laforet_paris11voltaire_catalog_images_pr_p_5_3_0_6_3_2_8_9_53063289b.jpg_DATEMAJ_09_12_2026-10_37_27",
+   "https://file.bienici.com/photo/laforet-immo-facile-53063289_media.immo-facile.com_office6_laforet_paris11voltaire_catalog_images_pr_p_5_3_0_6_3_2_8_9_53063289c.jpg_DATEMAJ_09_12_2026-10_37_27",
+   "https://file.bienici.com/photo/laforet-immo-facile-53063289_media.immo-facile.com_office6_laforet_paris11voltaire_catalog_images_pr_p_5_3_0_6_3_2_8_9_53063289d.jpg_DATEMAJ_09_12_2026-10_37_27",
+   "https://file.bienici.com/photo/laforet-immo-facile-53063289_media.immo-facile.com_office6_laforet_paris11voltaire_catalog_images_pr_p_5_3_0_6_3_2_8_9_53063289e.jpg_DATEMAJ_09_12_2026-10_37_27",
+   "https://file.bienici.com/photo/laforet-immo-facile-53063289_media.immo-facile.com_office6_laforet_paris11voltaire_catalog_images_pr_p_5_3_0_6_3_2_8_9_53063289f.jpg_DATEMAJ_09_12_2026-10_37_27",
+   "https://file.bienici.com/photo/laforet-immo-facile-53063289_media.immo-facile.com_office6_laforet_paris11voltaire_catalog_images_pr_p_5_3_0_6_3_2_8_9_53063289g.jpg_DATEMAJ_09_12_2026-10_37_27",
+   "https://file.bienici.com/photo/laforet-immo-facile-53063289_media.immo-facile.com_office6_laforet_paris11voltaire_catalog_images_pr_p_5_3_0_6_3_2_8_9_53063289h.jpg_DATEMAJ_09_12_2026-10_37_27",
+   "https://file.bienici.com/photo/laforet-immo-facile-53063289_media.immo-facile.com_office6_laforet_paris11voltaire_catalog_images_pr_p_5_3_0_6_3_2_8_9_53063289i.jpg_DATEMAJ_09_12_2026-10_37_27"
+  ],
+  "description": "VCANDIDATURE VIA LE FORMULAIRE DU SITE UNIQUEMENT, MERCI.<br>Dans la rue Marsoulan, à proximité immédiate de toutes les commodités et de la Place de la Nation, nous vous proposons un appartement loué vide de 2 pièces au 5ème étage avec ascenseur dans une copropriété bien tenue.<br>Il se compose d'une entrée avec placards desservant : un séjour de 23m², une cuisine aménagée (emplacement lave-linge et lave-vaisselle), une chambre avec placard intégré, une salle de bains ainsi que des W.C. Indépendants.<br>Calme, sur cour, l'appartement est loué avec une cave en sous-sol. Chauffage et eau chaude individuels électriques. Appartement fibré. Disponible immédiatement.<br>",
+  "publie": "2026-12-09T12:44:15.321Z",
+  "pepite": {
+   "ecarts": [
+    "T2 de 59 m² (assez grand pour un bureau ou une 2e chambre ?)",
+    "130 € au-dessus du budget"
+   ],
+   "atouts": [
+    "grand : 59 m²"
+   ]
+  },
+  "vu": "2026-12-09T14:03:10+00:00"
+ },
+ {
   "id": "bienici:safti-1-1749433",
   "source": "Bien'ici",
   "url": "https://www.bienici.com/annonce/safti-1-1749433",
@@ -13,7 +64,7 @@
   "ascenseur": false,
   "meuble": true,
   "balcon": null,
-  "dpe": "NS",
+  "dpe": "C",
   "honoraires": 665,
   "particulier": false,
   "cp": "75020",
