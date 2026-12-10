@@ -1,5 +1,112 @@
 [
  {
+  "url": "https://www.inli.fr/location-appartement-paris-75020/PRV-056512",
+  "titre": "Appartement 70m² à louer à PARIS (75020) | In'li",
+  "loyer": 1644.0,
+  "surface": 70.0,
+  "pieces": 3,
+  "chambres": 2,
+  "cp": "75020",
+  "loc": [
+   48.859357,
+   2.408048
+  ],
+  "photos": [
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056512/Capture%20d%E2%80%99%C3%A9cran%202023-08-02%20170712-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056512/IMGP9687-ok-compressed.jpg"
+  ],
+  "description": "Location appartement 70m² à prix maîtrisé à PARIS (75020). Loyer : 1 644€ CC. Gardien, Ascenseur. Réservé salariés secteur privé. Visite virtuelle & candidature en ligne.",
+  "id": "site:https://www.inli.fr/location-appartement-paris-75020/PRV-056512",
+  "source": "in'li",
+  "etage": 32,
+  "proche": {
+   "nom": "Gambetta",
+   "km": 0.94
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "144 € au-dessus du budget"
+   ],
+   "atouts": [
+    "23 €/m², bien sous les prix du quartier",
+    "grand : 70 m²"
+   ]
+  },
+  "vu": "2026-12-10T11:58:08+00:00"
+ },
+ {
+  "url": "https://www.inli.fr/location-appartement-paris-75020/PRV-056454",
+  "titre": "Appartement 66m² à louer à PARIS (75020) | In'li",
+  "loyer": 1560.0,
+  "surface": 66.0,
+  "pieces": 3,
+  "chambres": 2,
+  "cp": "75020",
+  "loc": [
+   48.859357,
+   2.408048
+  ],
+  "photos": [
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056512/Capture%20d%E2%80%99%C3%A9cran%202023-08-02%20170712-compressed.jpg"
+  ],
+  "description": "Location appartement 66m² à prix maîtrisé à PARIS (75020). Loyer : 1 560€ CC. Gardien. Réservé salariés secteur privé. Visite virtuelle & candidature en ligne.",
+  "id": "site:https://www.inli.fr/location-appartement-paris-75020/PRV-056454",
+  "source": "in'li",
+  "etage": 26,
+  "proche": {
+   "nom": "Gambetta",
+   "km": 0.94
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "60 € au-dessus du budget"
+   ],
+   "atouts": [
+    "24 €/m², bien sous les prix du quartier",
+    "grand : 66 m²"
+   ]
+  },
+  "vu": "2026-12-10T11:58:08+00:00"
+ },
+ {
+  "url": "https://www.dome-immobilier.fr/location/1-paris/12-paris-12eme-arrondissement/appartement/t2/1558-m-michel-bizot/",
+  "titre": "M° MICHEL BIZOT",
+  "loyer": 1000.0,
+  "surface": 51.51,
+  "pieces": 2,
+  "chambres": 1,
+  "cp": "75012",
+  "loc": [
+   48.83712,
+   2.40233
+  ],
+  "photos": [
+   "//dome-immobilier.staticlbi.com/1200xauto/images/biens/1/a75653a4fe0394835e48226aae296726/photo_d17469dcf817ce7ee1fbc945016f1dc9.jpg"
+  ],
+  "description": " M° MICHEL BIZOT (L8) - Porte de Charenton proche Tram 3 \n Au 3ème étage d'une résidence de bon standing, gardiennée et sécurisée \n Beau 2 pièces meublé, 51,51 M² sur jardin. Balcon. Cuisine ouverte. Placards. Soleil. \n Cave et PARKING... ",
+  "id": "site:https://www.dome-immobilier.fr/location/1-paris/12-paris-12eme-arrondissement/appartement/t2/1558-m-michel-bizot/",
+  "source": "Le Dome Immobilier",
+  "etage": 3,
+  "metro": "Michel Bizot",
+  "proche": {
+   "nom": "Nation",
+   "km": 1.33
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "T2 de 52 m² (assez grand pour un bureau ou une 2e chambre ?)",
+    "à 1350 m de Nation, un peu hors secteur"
+   ],
+   "atouts": [
+    "19 €/m², bien sous les prix du quartier"
+   ]
+  },
+  "vu": "2026-12-10T11:58:08+00:00"
+ },
+ {
   "url": "https://www.inli.fr/location-appartement-paris-75019/PRV-331713",
   "titre": "Appartement 55.28m² à louer à PARIS (75019) | In'li",
   "loyer": 1555.0,
