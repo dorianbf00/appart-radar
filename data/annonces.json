@@ -1,5 +1,43 @@
 [
  {
+  "id": "bienici:dauchez-29968",
+  "source": "Bien'ici",
+  "url": "https://www.bienici.com/annonce/dauchez-29968",
+  "titre": "Appartement 3 pièces 75011",
+  "loyer": 1143,
+  "charges": 75,
+  "surface": 41.35,
+  "pieces": 3,
+  "chambres": null,
+  "etage": 2,
+  "ascenseur": null,
+  "meuble": false,
+  "balcon": null,
+  "dpe": "F",
+  "honoraires": 626.2,
+  "particulier": false,
+  "cp": "75011",
+  "secteur": "Bastille - Popincourt",
+  "proche": {
+   "nom": "Bastille",
+   "km": 0.81
+  },
+  "loc": [
+   48.858255519146965,
+   2.3769018514695164
+  ],
+  "photos": [
+   "https://file.bienici.com/photo/dauchez_29968-5-20220520165140.jpg",
+   "https://file.bienici.com/photo/dauchez_29968-6-20220520165142.jpg",
+   "https://file.bienici.com/photo/dauchez_29968-4-20220520165138.jpg",
+   "https://file.bienici.com/photo/dauchez_29968-1-20201029103320.jpg",
+   "https://file.bienici.com/photo/dauchez_29968-2-20201029103324.jpg"
+  ],
+  "description": "RUE SEDAINE, à proximité du métro VOLTAIRE (ligne 9), dans un immeuble ancien bien entretenu, appartement de 3 pièces situé au 2ème étage, composé d'une entrée, double séjour, cuisine séparée, chambre, et d'une salle de bains avec WC. Chauffage et eau chaude individuels électriques.  Zone soumise à l'encadrement des loyers: - loyer de base :  1068€ HC - loyer de référence majoré : 1281€  Logement à consommation énergétique excessive : classe G. Montant estimé des dépenses annuelles d'énergie pour un usage standard entre  1120€ et 1540€ (dont abonnement), prix moyens des énergies indexés au 1er janvier 2021.   (Si bail code civil, conditions exclues des champs d'application de la loi du 6 juillet 1989).",
+  "publie": "1970-01-01T00:00:00.000Z",
+  "vu": "2026-12-11T20:40:05+00:00"
+ },
+ {
   "id": "bienici:mgc-ancien-SNI_0000_264921",
   "source": "Bien'ici",
   "url": "https://www.bienici.com/annonce/mgc-ancien-SNI_0000_264921",
@@ -333,7 +371,7 @@
    "https://file.bienici.com/photo/safti-1-1749433_cdn.safti.fr_bien-photo_71_49_1749433_5feb487a2ca56281c7413da8d6d0762992cc820f_g.jpg",
    "https://file.bienici.com/photo/safti-1-1749433_cdn.safti.fr_bien-photo_71_49_1749433_b1046701e041c8591659ad202cedeab13abe6ba9_g.jpg"
   ],
-  "description": "A proximité des transports en communs (bus, métro ligne 3 et 9 \"Gambetta\" et \"Maraîchers\"), dans la rue des Pyrénées, au sein d'une copropriété semi-récente sécurisée, ravissant et spacieux appartement de deux pièces composé d'une entrée avec rangements, d'une cuisine équipée ouverte sur salon donnant sur terrasse verdoyante, d'une chambre avec dressing, d'une grande salle de bain et d'un wc séparé.<br>Calme et luminosité.<br>L'appartement est en cours d'aménagement avec du mobilier neuf.<br>Photos réelles et visuels IA de projection.<br> <br>Correspondance uniquement par mail, svp.<br> <br>Loyer de référence : 26,20€ HC/m2<br>Complément de loyer : 31,40€ HC/m2<br> <br>Le bien comprend 1 lot, et il est situé dans une copropriété de 50 lots<br> <br>Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr<br>Loyer mensuel charges comprises : 1 580 €<br>Charges locatives mensuelles au forfait : 90 €<br>Dépôt de garantie : 2 980 €<br>Honoraires d'agence 1 331 €, dont 665,5 € à la charge du locataire<br> <br>Contactez votre conseiller SAFTI : Katiba DJELLALI, Tél. : <span class=\"importDescriptionDecorator\" data-type=\"phone\">0752964514</span>, E-mail : <span class=\"importDescriptionDecorator\" data-type=\"email\">katiba.djellali@safti.fr</span> - EI - Agent commercial immatriculé au RSAC de NANTERRE sous le numéro 884423302",
+  "description": "A proximité des transports en communs (bus, métro ligne 3 et 9 \"Gambetta\" et \"Maraîchers\"), dans la rue des Pyrénées, au sein d'une copropriété semi-récente sécurisée, ravissant et spacieux appartement de deux pièces composé d'une entrée avec rangements, d'une cuisine équipée ouverte sur salon donnant sur terrasse verdoyante, d'une chambre avec dressing, d'une grande salle de bain et d'un wc séparé.<br>Très calme.<br>L'appartement est en cours d'aménagement avec du mobilier neuf.<br>Photos réelles et visuels IA de projection.<br> <br>Loyer : 1580€ hors charges + 90€ de charges soit 1670€ charges comprises par mois.<br> <br>Correspondance uniquement par mail, svp.<br> <br>Loyer de référence : 26,20€ HC/m2<br>Complément de loyer : 31,40€ HC/m2<br> <br>Le bien comprend 1 lot, et il est situé dans une copropriété de 50 lots<br> <br>Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr<br>Loyer mensuel charges comprises : 1 580 €<br>Charges locatives mensuelles au forfait : 90 €<br>Dépôt de garantie : 2 980 €<br>Honoraires d'agence 1 331 €, dont 665,5 € à la charge du locataire<br> <br>Contactez votre conseiller SAFTI : Katiba DJELLALI, Tél. : <span class=\"importDescriptionDecorator\" data-type=\"phone\">0752964514</span>, E-mail : <span class=\"importDescriptionDecorator\" data-type=\"email\">katiba.djellali@safti.fr</span> - EI - Agent commercial immatriculé au RSAC de NANTERRE sous le numéro 884423302",
   "publie": "2026-12-08T13:07:43.862Z",
   "pepite": {
    "ecarts": [
