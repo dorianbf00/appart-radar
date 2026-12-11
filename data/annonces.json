@@ -1,5 +1,52 @@
 [
  {
+  "url": "https://www.cdc-habitat.fr/annonces-immobilieres/location/ile-de-france/paris/paris/44711",
+  "titre": "Location appartement 3 pièces PARIS 60m² à 1597.41€/mois - C",
+  "loyer": 1597.41,
+  "surface": 60.0,
+  "pieces": 3,
+  "chambres": 2,
+  "cp": "75019",
+  "loc": [
+   48.8982,
+   2.38338
+  ],
+  "photos": [
+   "https://referentiel-photos.cdc-habitat.fr/photos/05AA98ACE95DA057C125874A003854C2.jpg",
+   "https://referentiel-photos.cdc-habitat.fr/photos/DA1119D367697B40C125866A0035F582.jpg",
+   "https://referentiel-photos.cdc-habitat.fr/photos/1A349CD659B66C8FC125866A00360244.jpg",
+   "https://referentiel-photos.cdc-habitat.fr/photos/8DC152FCE944DB05C12589A50024286F.jpg",
+   "https://referentiel-photos.cdc-habitat.fr/photos/30600CE8CA15422FC125875F005B437C.jpg",
+   "https://referentiel-photos.cdc-habitat.fr/photos/D632C73397AE8FC8C12587C7004BAC2F.jpg",
+   "https://referentiel-photos.cdc-habitat.fr/photos/0D08AD564CA43BAFC12587C7004BC5B6.jpg",
+   "https://referentiel-photos.cdc-habitat.fr/photos/362A6869A2B92E96C12587C7004BBB35.jpg",
+   "https://referentiel-photos.cdc-habitat.fr/photos/A2AAE5FEA2D48289C1258978006787D3.jpg",
+   "https://referentiel-photos.cdc-habitat.fr/photos/289E26C8C2856779C125895C003B4098.jpg",
+   "https://referentiel-photos.cdc-habitat.fr/photos/848CC256BEC50338C12587650054E0EF.jpg",
+   "https://referentiel-photos.cdc-habitat.fr/photos/7D1D67F8FF800250C12589A500244772.jpg"
+  ],
+  "description": "SANS HONORAIRES. \r\nRésidence récente et moderne de (2015), situé au 24 Quai de la Charente, à quelques mètres du métro 7 (Corentin Cariou) et de La Villet...",
+  "id": "site:https://www.cdc-habitat.fr/annonces-immobilieres/location/ile-de-france/paris/paris/44711",
+  "source": "CDC Habitat",
+  "etage": 9,
+  "proche": {
+   "nom": "Porte de Pantin",
+   "km": 1.25
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "97 € au-dessus du budget",
+    "à 1250 m de Porte de Pantin, un peu hors secteur"
+   ],
+   "atouts": [
+    "27 €/m², bien sous les prix du quartier",
+    "grand : 60 m²"
+   ]
+  },
+  "vu": "2026-12-11T14:59:51+00:00"
+ },
+ {
   "url": "https://www.inli.fr/location-appartement-paris-75020/PRV-056512",
   "titre": "Appartement 70m² à louer à PARIS (75020) | In'li",
   "loyer": 1644.0,
