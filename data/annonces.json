@@ -1,5 +1,54 @@
 [
  {
+  "id": "bienici:mgc-ancien-SNI_0000_264921",
+  "source": "Bien'ici",
+  "url": "https://www.bienici.com/annonce/mgc-ancien-SNI_0000_264921",
+  "titre": "Appartement T3",
+  "loyer": 1597.41,
+  "charges": 248.48,
+  "surface": 60,
+  "pieces": 3,
+  "chambres": 2,
+  "etage": 9,
+  "ascenseur": true,
+  "meuble": false,
+  "balcon": null,
+  "dpe": "C",
+  "honoraires": null,
+  "particulier": false,
+  "cp": "75019",
+  "secteur": "Porte de la Villette",
+  "proche": {
+   "nom": "Porte de Pantin",
+   "km": 1.32
+  },
+  "loc": [
+   48.89851471382315,
+   2.382352643740877
+  ],
+  "photos": [
+   "https://file.bienici.com/photo/mgc-ancien-SNI_0000_264921_photos-05-aa-98-ace-95-da-057-c-125874-a-003854-c-2-jpg",
+   "https://file.bienici.com/photo/mgc-ancien-SNI_0000_264921_photos-da-1119-d-367697-b-40-c-125866-a-0035-f-582-jpg",
+   "https://file.bienici.com/photo/mgc-ancien-SNI_0000_264921_photos-1-a-349-cd-659-b-66-c-8-fc-125866-a-00360244-jpg",
+   "https://file.bienici.com/photo/mgc-ancien-SNI_0000_264921_photos-8-dc-152-fce-944-db-05-c-12589-a-50024286-f-jpg",
+   "https://file.bienici.com/photo/mgc-ancien-SNI_0000_264921_photos-30600-ce-8-ca-15422-fc-125875-f-005-b-437-c-jpg",
+   "https://file.bienici.com/photo/mgc-ancien-SNI_0000_264921_photos-7-b-145-b-7-c-996-d-8460-c-1258-eaa-004-ee-62-e-png"
+  ],
+  "description": "SANS HONORAIRES. Résidence récente et moderne de (2015), situé au 24 Quai de la Charente, à quelques mètres du métro 7 (Corentin Cariou) et de La Villette, Secteur du 19ème arrondissement de Paris. SANS HONORAIRES ET SANS PLAFONDS DE RESSOURCES. Découvrez cet appartement 3 pièces de 60m² au 9ème étage (avec ascenseur) comprenant : un spacieux séjour lumineux (avec une terrasse), une cuisine fermée (non équipée), deux chambres, une salle de bain (baignoire) et WC séparé. Local vélo. La résidence dispose des dernières normes énergétique et environnementale. Volets, chauffage collectif, fibre optique, parquet au sol, double vitrage. Disponible rapidement. Photo non contractuelle. Zone soumise à encadrement des loyers loyer de référence majoré : 1 500,00 € loyer de base : 1 436,30 € complément de loyer : 0,00 € Référence à rappeler lors de nos échanges : 5823 - 264921 Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr Droit Commun Non réservé",
+  "publie": "2026-11-11T12:40:33.449Z",
+  "pepite": {
+   "ecarts": [
+    "97 € au-dessus du budget",
+    "à 1300 m de Porte de Pantin, un peu hors secteur"
+   ],
+   "atouts": [
+    "27 €/m², bien sous les prix du quartier",
+    "grand : 60 m²"
+   ]
+  },
+  "vu": "2026-12-11T18:37:48+00:00"
+ },
+ {
   "url": "https://www.cdc-habitat.fr/annonces-immobilieres/location/ile-de-france/paris/paris/44711",
   "titre": "Location appartement 3 pièces PARIS 60m² à 1597.41€/mois - C",
   "loyer": 1597.41,
@@ -44,7 +93,8 @@
     "grand : 60 m²"
    ]
   },
-  "vu": "2026-12-11T14:59:51+00:00"
+  "vu": "2026-12-11T14:59:51+00:00",
+  "parti": "2026-12-11T18:37:48+00:00"
  },
  {
   "url": "https://www.inli.fr/location-appartement-paris-75020/PRV-056512",
