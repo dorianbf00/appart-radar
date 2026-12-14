@@ -1,5 +1,49 @@
 [
  {
+  "url": "https://www.inli.fr/location-appartement-paris-75020/PRV-056219",
+  "titre": "Appartement 65m² à louer à PARIS (75020) | In'li",
+  "loyer": 1617.0,
+  "surface": 65.0,
+  "pieces": 3,
+  "chambres": 2,
+  "cp": "75020",
+  "loc": [
+   48.859357,
+   2.408048
+  ],
+  "photos": [
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056219/1-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056219/2-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056219/3-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056219/4-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056219/5-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056219/6-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056219/7-compressed.jpg",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056219/8-compressed.JPG",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056219/9-compressed.JPG",
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20056512/Capture%20d%E2%80%99%C3%A9cran%202023-08-02%20170712-compressed.jpg"
+  ],
+  "description": "Location appartement 65m² à prix maîtrisé à PARIS (75020). Loyer : 1 617€ CC. Parking disponible, Gardien, Ascenseur. Réservé salariés secteur privé. Visite virtuelle & candidature en ligne.",
+  "id": "site:https://www.inli.fr/location-appartement-paris-75020/PRV-056219",
+  "source": "in'li",
+  "etage": 3,
+  "proche": {
+   "nom": "Gambetta",
+   "km": 0.94
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "117 € au-dessus du budget"
+   ],
+   "atouts": [
+    "25 €/m², bien sous les prix du quartier",
+    "grand : 65 m²"
+   ]
+  },
+  "vu": "2026-12-14T13:00:41+00:00"
+ },
+ {
   "id": "bienici:dauchez-29968",
   "source": "Bien'ici",
   "url": "https://www.bienici.com/annonce/dauchez-29968",
