@@ -1,5 +1,33 @@
 [
  {
+  "url": "https://www.century21.fr/trouver_logement/detail/17143078631/",
+  "titre": "Appartement à louer - 3 pièces - 40,31 m2 - Paris - 75012 - ILE-DE-FRANCE",
+  "loyer": 1350.0,
+  "surface": 40.31,
+  "pieces": 3,
+  "chambres": 1,
+  "cp": "75012",
+  "loc": [
+   48.84134,
+   2.40092
+  ],
+  "photos": [
+   "https://www.century21.fr/imagesBien/s3/202/2932/c21_202_2932_20399_8_58D55213-E79B-46A3-A99E-6CDDE87CF01E.jpg"
+  ],
+  "description": "Métro Bel-air ou Michel Bizot, situé au 6ème étage sans ascenseur d'une copropriété de standing bien tenue, très agréable appartement de charme 2 pièces de 40m2, loué meublé . Il comprend une entrée, un double séjour avec cuisine ouverte entièrement aménagée et équipée, une chambre et une salle d'eau avec wc et machine à laver.Très lumineux, entièrement refait à neuf et bénéficiant de calme, il vous séduira immédiatement !A voir très vite...Merci d'envoyer votre dossier complet à l'adresse : parmentier@century21france.fravant visite.",
+  "id": "site:https://www.century21.fr/trouver_logement/detail/17143078631/",
+  "source": "Century 21",
+  "etage": 6,
+  "metro": "Bel Air",
+  "proche": {
+   "nom": "Nation",
+   "km": 0.86
+  },
+  "meuble": true,
+  "incomplet": false,
+  "vu": "2026-12-16T11:58:26+00:00"
+ },
+ {
   "url": "https://www.diderot-immobilier.fr/annonces/fiches/3-32-34_36572161/studio-16-56-m2-1-pieces-meuble.html",
   "titre": "studio m2 1 pieces meuble",
   "loyer": 762.0,
