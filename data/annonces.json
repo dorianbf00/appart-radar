@@ -1,5 +1,49 @@
 [
  {
+  "id": "bienici:hektor-nachimmo-1112",
+  "source": "Bien'ici",
+  "url": "https://www.bienici.com/annonce/hektor-nachimmo-1112",
+  "titre": "2/3 Pièces Bel-Air",
+  "loyer": 1390,
+  "charges": 60,
+  "surface": 44.92,
+  "pieces": 3,
+  "chambres": 1,
+  "etage": 7,
+  "ascenseur": null,
+  "meuble": null,
+  "balcon": null,
+  "dpe": "D",
+  "honoraires": 705.75,
+  "particulier": false,
+  "cp": "75012",
+  "secteur": "Bel-Air - Sud",
+  "proche": {
+   "nom": "Nation",
+   "km": 1.05
+  },
+  "loc": [
+   48.839785,
+   2.402098
+  ],
+  "photos": [
+   "https://file.bienici.com/photo/hektor-nachimmo-1112_nachimmo.staticlbi.com_original_images_biens_1_8f1d43620bc6bb580df6e80b0dc05c48_photo_038c7489ef8f9844202102727fcec97b.jpg",
+   "https://file.bienici.com/photo/hektor-nachimmo-1112_nachimmo.staticlbi.com_original_images_biens_1_8f1d43620bc6bb580df6e80b0dc05c48_photo_d8f88f60c146ac89905d448cc1a7838a.jpg",
+   "https://file.bienici.com/photo/hektor-nachimmo-1112_nachimmo.staticlbi.com_original_images_biens_1_8f1d43620bc6bb580df6e80b0dc05c48_photo_94ea9c28d9df6038eea7d2cff2fa5155.jpg",
+   "https://file.bienici.com/photo/hektor-nachimmo-1112_nachimmo.staticlbi.com_original_images_biens_1_8f1d43620bc6bb580df6e80b0dc05c48_photo_6fe0c7e2e98060681b5586644588e874.jpg",
+   "https://file.bienici.com/photo/hektor-nachimmo-1112_nachimmo.staticlbi.com_original_images_biens_1_8f1d43620bc6bb580df6e80b0dc05c48_photo_eddbcaaa15012ed404518578350129f2.jpg",
+   "https://file.bienici.com/photo/hektor-nachimmo-1112_nachimmo.staticlbi.com_original_images_biens_1_8f1d43620bc6bb580df6e80b0dc05c48_14919985h.jpg",
+   "https://file.bienici.com/photo/hektor-nachimmo-1112_nachimmo.staticlbi.com_original_images_biens_1_8f1d43620bc6bb580df6e80b0dc05c48_photo_589164fd17b197792e7ef46112df5e8f.jpg",
+   "https://file.bienici.com/photo/hektor-nachimmo-1112_nachimmo.staticlbi.com_original_images_biens_1_8f1d43620bc6bb580df6e80b0dc05c48_photo_6f1edcafc601a00291a777b282154137.jpg",
+   "https://file.bienici.com/photo/hektor-nachimmo-1112_nachimmo.staticlbi.com_original_images_biens_1_8f1d43620bc6bb580df6e80b0dc05c48_photo_a5ad00419c25bc099d5984a21f6d33ee.jpg",
+   "https://file.bienici.com/photo/hektor-nachimmo-1112_nachimmo.staticlbi.com_original_images_biens_1_8f1d43620bc6bb580df6e80b0dc05c48_photo_26f4f10d273e18727a655eb569cdd5b4.jpg",
+   "https://file.bienici.com/photo/hektor-nachimmo-1112_nachimmo.staticlbi.com_original_images_biens_1_8f1d43620bc6bb580df6e80b0dc05c48_photo_48bc0945847ff765d0d8b6ae1c93e680.jpg"
+  ],
+  "description": "Mo Bel-Air. Rue Louis Braille. Immeuble ancien en pierre de taille. Entrée, Double séjour exposé sud. Cuisine aménagée, Une chambre sur cour. Salle d'eau. WC séparé. Double vitrage, Chauffage et eau chaude individuels électrique. Parfait état. parquet, moulures, cheminées. Dernier étage, Double exposition, Soleil, Calme, Vue dégagée. DPE: D (224kWh/m2/an)<br>",
+  "publie": "2026-12-17T14:33:37.239Z",
+  "vu": "2026-12-17T15:00:21+00:00"
+ },
+ {
   "url": "https://www.inli.fr/location-appartement-paris-75020/441-4251-3743",
   "titre": "Appartement 68m² à louer à PARIS (75020) | In'li",
   "loyer": 1440.0,
