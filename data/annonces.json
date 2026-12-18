@@ -1,5 +1,41 @@
 [
  {
+  "id": "foncia:331713461",
+  "source": "Foncia",
+  "url": "https://fr.foncia.com/location/paris-75020/appartement/331713461.htm",
+  "titre": "Location Appartement 3 pièces 49.11 m² - Paris 75020",
+  "loyer": 1382,
+  "surface": 49.11,
+  "pieces": 3,
+  "chambres": 1,
+  "cp": "75020",
+  "loc": [
+   48.86498,
+   2.39691
+  ],
+  "photos": [
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/65/14/b3/a7/07/d6/26/b7/9e/fc/37/54/67/f7/bd/27",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/86/7c/88/2c/f9/99/d5/9d/14/39/d7/d6/69/36/f9/9b",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/e5/c9/40/5c/9e/18/63/2b/c6/91/df/bf/85/24/32/a5",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/55/14/c3/d0/33/46/14/3a/83/df/90/35/71/4e/50/70",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/27/86/6f/99/17/20/74/9c/08/0a/9a/19/27/c9/d7/f4",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/2a/82/60/06/07/87/54/51/04/da/e4/13/4e/7d/7b/1f",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/23/38/64/ca/16/ff/20/63/84/19/af/f4/35/2d/9f/e8",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/f8/16/56/09/13/e0/e0/97/d0/ca/03/4a/1a/ac/fc/cf",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/9e/67/ad/a3/6d/4c/02/eb/ed/da/53/d7/40/82/f9/68",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/c4/2e/8d/89/df/da/03/97/ac/7a/05/22/09/ba/ea/0d"
+  ],
+  "description": "Rue Boyer proche de Gambetta Foncia vous propose au 6ème étage avec ascenseur un appartement de 3 pièces comprenant une entrée, double séjour, cuisine séparée un couloir avec dressing une chambre, salle de bains, wc séparé.Le chauffage et l'eau chaude sont collectifs.\n La location pourra être déléguée à Foncia Développement et Location.",
+  "etage": 6,
+  "metro": "Gambetta",
+  "proche": {
+   "nom": "Gambetta",
+   "km": 0.12
+  },
+  "incomplet": false,
+  "vu": "2026-12-18T16:53:04+00:00"
+ },
+ {
   "id": "bienici:hektor-nachimmo-1112",
   "source": "Bien'ici",
   "url": "https://www.bienici.com/annonce/hektor-nachimmo-1112",
@@ -465,7 +501,8 @@
     "19 €/m², bien sous les prix du quartier"
    ]
   },
-  "vu": "2026-12-10T11:58:08+00:00"
+  "vu": "2026-12-10T11:58:08+00:00",
+  "parti": "2026-12-18T16:53:04+00:00"
  },
  {
   "url": "https://www.inli.fr/location-appartement-paris-75019/PRV-331713",
@@ -819,7 +856,8 @@
     "url": "https://fr.foncia.com/location/paris-75020/appartement/331713461.htm"
    }
   ],
-  "vu": "2026-12-07T21:36:44+00:00"
+  "vu": "2026-12-07T21:36:44+00:00",
+  "parti": "2026-12-18T16:53:04+00:00"
  },
  {
   "id": "bienici:dauchez-38923",
