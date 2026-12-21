@@ -1,5 +1,53 @@
 [
  {
+  "id": "bienici:ag751948-568597133",
+  "source": "Bien'ici",
+  "url": "https://www.bienici.com/annonce/ag751948-568597133",
+  "titre": "Grand T2 de 62,16m²  avenue Corentin Carriou 75019",
+  "loyer": 1112,
+  "charges": 20,
+  "surface": 62,
+  "pieces": 2,
+  "chambres": 1,
+  "etage": 1,
+  "ascenseur": null,
+  "meuble": false,
+  "balcon": false,
+  "dpe": "E",
+  "honoraires": 932.4,
+  "particulier": false,
+  "cp": "75019",
+  "secteur": "Porte de la Villette",
+  "proche": {
+   "nom": "Ourcq",
+   "km": 0.89
+  },
+  "loc": [
+   48.894586301465694,
+   2.383129514085405
+  ],
+  "photos": [
+   "https://file.bienici.com/photo/ag751948-568597133_photos.ubiflow.net_751948_568597133_photos_1.jpg_INSOON_EB_5512801818_20261221110333",
+   "https://file.bienici.com/photo/ag751948-568597133_photos.ubiflow.net_751948_568597133_photos_2.jpg_INSOON_EB_5512801818_20261221110333",
+   "https://file.bienici.com/photo/ag751948-568597133_photos.ubiflow.net_751948_568597133_photos_3.jpg_INSOON_EB_5512801818_20261221110333",
+   "https://file.bienici.com/photo/ag751948-568597133_photos.ubiflow.net_751948_568597133_photos_4.jpg_INSOON_EB_5512801818_20261221110333",
+   "https://file.bienici.com/photo/ag751948-568597133_photos.ubiflow.net_751948_568597133_photos_5.jpg_INSOON_EB_5512801818_20261221110333",
+   "https://file.bienici.com/photo/ag751948-568597133_photos.ubiflow.net_751948_568597133_photos_6.jpg_INSOON_EB_5512801818_20261221110333"
+  ],
+  "description": "LA VILETTE - M° Corentin Carriou - Grand 2 pièces de 62 m² composé d'une belle pièce principale avec cuisine ouverte aménagée, une chambre, une salle de bains wc et un bureau.\nL'appartement est situé au 1er étage avec double vitrage, chauffage et eau chaude au gaz (chaudière individuelle).\nLibre de suite.\nContact : <span class=\"importDescriptionDecorator\" data-type=\"phone\">01 44 92 70 00</span> - <span class=\"importDescriptionDecorator\" data-type=\"email\">location@immobilier-parisien.fr</span>\nDepuis 25 ans, nous sommes à votre service pour être le meilleur conseiller à chaque étape de vos projets.<br>L'Immobilier Parisien, la meilleure adresse pour trouver la vôtre !",
+  "publie": "2026-12-21T10:30:38.117Z",
+  "pepite": {
+   "ecarts": [
+    "T2 de 62 m² (assez grand pour un bureau ou une 2e chambre ?)"
+   ],
+   "atouts": [
+    "18 €/m², bien sous les prix du quartier",
+    "grand : 62 m²"
+   ]
+  },
+  "vu": "2026-12-21T11:04:36+00:00"
+ },
+ {
   "id": "foncia:331713461",
   "source": "Foncia",
   "url": "https://fr.foncia.com/location/paris-75020/appartement/331713461.htm",
