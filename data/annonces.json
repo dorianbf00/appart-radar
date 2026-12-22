@@ -1,5 +1,76 @@
 [
  {
+  "id": "bienici:dauchez-39494",
+  "source": "Bien'ici",
+  "url": "https://www.bienici.com/annonce/dauchez-39494",
+  "titre": "Appartement 3 pièces 75019",
+  "loyer": 1599,
+  "charges": 193,
+  "surface": 56.59,
+  "pieces": 3,
+  "chambres": 2,
+  "etage": 6,
+  "ascenseur": true,
+  "meuble": false,
+  "balcon": null,
+  "dpe": "D",
+  "honoraires": 857,
+  "particulier": false,
+  "cp": "75019",
+  "secteur": "Danube",
+  "proche": {
+   "nom": "Buttes-Chaumont",
+   "km": 0.36
+  },
+  "loc": [
+   48.882815028408615,
+   2.386700232117857
+  ],
+  "photos": [
+   "https://file.bienici.com/photo/dauchez_39494-4-20261127101255.jpg",
+   "https://file.bienici.com/photo/dauchez_39494-2-20261127101218.png",
+   "https://file.bienici.com/photo/dauchez_39494-3-20261127101222.jpg"
+  ],
+  "description": "RUE MANIN, appartement de 3 pièces situé au 6ème étage avec ascenseur, composé d'une entrée, séjour avec balcon, cuisine, 2 chambres, salle de bains et de WC. Une cave et un emplacement de parking complètent ce bien. Chauffage collectif.   (Si bail code civil, conditions exclues des champs d'application de la loi du 6 juillet 1989).  Zone soumise à l'encadrement des loyers:  - loyer de base : 1301€ HC  - loyer de référence majoré : 1301.57€.  “Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques http://www.georisques.gouv.fr”.",
+  "publie": "2026-12-22T18:39:47.915Z",
+  "pepite": {
+   "ecarts": [
+    "99 € au-dessus du budget"
+   ],
+   "atouts": [
+    "grand : 57 m²"
+   ]
+  },
+  "vu": "2026-12-22T22:06:01+00:00"
+ },
+ {
+  "url": "https://www.inli.fr/location-appartement-paris-75012/PRV-217481",
+  "titre": "Appartement 55m² à louer à PARIS (75012) | In'li",
+  "loyer": 1420.0,
+  "surface": 55.0,
+  "pieces": 3,
+  "chambres": 2,
+  "cp": "75012",
+  "loc": [
+   48.84894,
+   2.39588
+  ],
+  "photos": [
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/idf/PRV%20217481/052-4138-D401-Photos%20-%20PARIS%2004IMGP0695-compressed.JPG"
+  ],
+  "description": "Location appartement 55m² à prix maîtrisé à PARIS (75012). Loyer : 1 420€ CC. Gardien, Ascenseur. Réservé salariés secteur privé. Visite virtuelle & candidature en ligne.",
+  "id": "site:https://www.inli.fr/location-appartement-paris-75012/PRV-217481",
+  "source": "in'li",
+  "etage": 4,
+  "metro": "Nation",
+  "proche": {
+   "nom": "Nation",
+   "km": 0.07
+  },
+  "incomplet": false,
+  "vu": "2026-12-22T22:06:01+00:00"
+ },
+ {
   "id": "bienici:ag751948-568597133",
   "source": "Bien'ici",
   "url": "https://www.bienici.com/annonce/ag751948-568597133",
@@ -197,7 +268,8 @@
     "grand : 55 m²"
    ]
   },
-  "vu": "2026-12-17T11:54:44+00:00"
+  "vu": "2026-12-17T11:54:44+00:00",
+  "parti": "2026-12-22T22:06:01+00:00"
  },
  {
   "url": "https://www.century21.fr/trouver_logement/detail/17143078631/",
