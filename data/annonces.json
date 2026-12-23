@@ -1,5 +1,46 @@
 [
  {
+  "id": "foncia:20345-264",
+  "source": "Foncia",
+  "url": "https://fr.foncia.com/location/paris-75019/appartement/20345-264.htm",
+  "titre": "Location Appartement 3 pièces 66 m² - Paris 75019",
+  "loyer": 1584,
+  "surface": 66,
+  "pieces": 3,
+  "chambres": 2,
+  "cp": "75019",
+  "loc": [
+   48.88497,
+   2.37872
+  ],
+  "photos": [
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/3f/71/a2/e6/84/e6/c8/a3/5b/37/f3/af/ec/04/df/51",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/86/f8/fb/8d/93/43/60/94/de/e1/57/f0/30/b6/2e/f4",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/0a/50/bc/d6/d1/b5/e2/25/a3/0a/a6/9a/70/62/11/0c",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/36/9e/56/7b/72/91/45/50/38/86/bf/cc/4c/c1/08/4a",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/3c/14/66/8a/3f/6a/fa/ea/90/ca/95/6f/29/c6/e2/d6",
+   "https://d7b3sch6x3cpd.cloudfront.net/annonces/d0/77/04/32/3c/d0/dc/97/97/5f/82/c2/c6/3a/60/07"
+  ],
+  "description": "3 pièces de 66 m² au 6ème étage avec ascenseur, se compose d’une entrée, d’un séjour, d’une cuisine à aménager, de deux chambres, d’une salle de bains ainsi que de WC séparés. Une cave et une place de parking complètent ce bien.\n\nChauffage et eau chaude individuels\n\nLoyer mensuel : 1584 € dont 264 € de provision pour charges locatives (régularisation annuelle)\nDépôt de garantie : 1320 €\nHonoraires locataire : 998.58 € TTC (soit 15.13 € / m²) dont 199.98 € pour l'état des lieux (soit 3.03 € / m²).\n\nZone soumise à encadrement des loyers\nLoyer de référence HC : 1267.20 €\nLoyer de référence majoré HC : 1518 €\n\nEn cas de bail code civil les honoraires sont de 12% du loyer annuel hors charges, TVA de 20% incluse\nPas de colocation - Propriétaire institutionnel : garants que pour les étudiants\nBords de Seine, à deux pas du métro Laumière. Gardien, ascenseur, espaces verts. Propriétaire institutionnel. \r\nChauffage mixte (collectif + individuel électrique).",
+  "etage": 6,
+  "metro": "Laumiere",
+  "proche": {
+   "nom": "Laumière",
+   "km": 0.05
+  },
+  "incomplet": false,
+  "pepite": {
+   "ecarts": [
+    "84 € au-dessus du budget"
+   ],
+   "atouts": [
+    "24 €/m², bien sous les prix du quartier",
+    "grand : 66 m²"
+   ]
+  },
+  "vu": "2026-12-23T02:30:28+00:00"
+ },
+ {
   "id": "bienici:dauchez-39494",
   "source": "Bien'ici",
   "url": "https://www.bienici.com/annonce/dauchez-39494",
