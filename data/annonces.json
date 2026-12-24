@@ -1,5 +1,31 @@
 [
  {
+  "url": "https://www.inli.fr/location-appartement-paris-75012/441-4282-376",
+  "titre": "Appartement 54.6m² à louer à PARIS (75012) | In'li",
+  "loyer": 1252.0,
+  "surface": 54.6,
+  "pieces": 3,
+  "chambres": 2,
+  "cp": "75012",
+  "loc": [
+   48.844969,
+   2.401039
+  ],
+  "photos": [
+   "https://prd-azr-photos-cdn-anb8asetcqb3ang2.a01.azurefd.net/pm/441%204282%20376/4282_PARIS%2012_1%20-%20Copie%20-%20Copie-compressed-compressed.jpg"
+  ],
+  "description": "Location appartement 54.6m² à prix maîtrisé à PARIS (75012). Loyer : 1 252€ CC. Gardien, Ascenseur. Réservé salariés secteur privé. Visite virtuelle & candidature en ligne.",
+  "id": "site:https://www.inli.fr/location-appartement-paris-75012/441-4282-376",
+  "source": "in'li",
+  "etage": 1,
+  "proche": {
+   "nom": "Nation",
+   "km": 0.53
+  },
+  "incomplet": false,
+  "vu": "2026-12-24T12:34:03+00:00"
+ },
+ {
   "url": "https://www.avl-immobilier.com/annonces/fiches/3-32-35_15092597/paris-19-2pieces-1127-00-euros-44-53-m2-chauffage-et-eau-chaude-collectifs.html",
   "titre": "paris 19 2pieces euros m2 chauffage et eau chaude collectifs",
   "loyer": 1127.0,
@@ -72,7 +98,8 @@
     "grand : 66 m²"
    ]
   },
-  "vu": "2026-12-23T02:30:28+00:00"
+  "vu": "2026-12-23T02:30:28+00:00",
+  "parti": "2026-12-24T12:34:03+00:00"
  },
  {
   "id": "bienici:dauchez-39494",
@@ -116,6 +143,12 @@
     "grand : 57 m²"
    ]
   },
+  "aussi": [
+   {
+    "source": "in'li",
+    "url": "https://www.inli.fr/location-appartement-paris-75019/PRV-331713"
+   }
+  ],
   "vu": "2026-12-22T22:06:01+00:00"
  },
  {
