@@ -1,5 +1,50 @@
 [
  {
+  "id": "bienici:dauchez-39507",
+  "source": "Bien'ici",
+  "url": "https://www.bienici.com/annonce/dauchez-39507",
+  "titre": "Appartement 3 pièces 75019",
+  "loyer": 1620,
+  "charges": 165,
+  "surface": 61.38,
+  "pieces": 3,
+  "chambres": 2,
+  "etage": 8,
+  "ascenseur": true,
+  "meuble": false,
+  "balcon": null,
+  "dpe": "D",
+  "honoraires": 929.53,
+  "particulier": false,
+  "cp": "75019",
+  "secteur": "Danube",
+  "proche": {
+   "nom": "Buttes-Chaumont",
+   "km": 0.36
+  },
+  "loc": [
+   48.882815028408615,
+   2.386700232117857
+  ],
+  "photos": [
+   "https://file.bienici.com/photo/dauchez_39507-4-20261231120432.jpg",
+   "https://file.bienici.com/photo/dauchez_39507-2-20261231120250.png",
+   "https://file.bienici.com/photo/dauchez_39507-3-20261231120256.jpg"
+  ],
+  "description": "RUE MANIN, appartement de 3 pièces situé au 8ème étage avec ascenseur, composé d'une entrée, séjour avec balcon, cuisine, cellier, 2 chambres, dressing, salle de bains et de WC.  Un emplacement de parking complète ce bien.  Chauffage collectif.   (Si bail code civil, conditions exclues des champs d'application de la loi du 6 juillet 1989).   Zone soumise à l'encadrement des loyers:  - loyer de base : 1355€ HC  - loyer de référence majoré : 1411.74€.   “Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques http://www.georisques.gouv.fr”.",
+  "publie": "2026-12-31T18:39:48.181Z",
+  "pepite": {
+   "ecarts": [
+    "120 € au-dessus du budget"
+   ],
+   "atouts": [
+    "26 €/m², bien sous les prix du quartier",
+    "grand : 61 m²"
+   ]
+  },
+  "vu": "2026-12-31T20:35:51+00:00"
+ },
+ {
   "url": "https://www.inli.fr/location-appartement-paris-75019/PRV-276320",
   "titre": "Appartement 56m² à louer à PARIS (75019) | In'li",
   "loyer": 1474.0,
@@ -1170,7 +1215,8 @@
     "grand : 56 m²"
    ]
   },
-  "vu": "2026-12-07T20:39:36+00:00"
+  "vu": "2026-12-07T20:39:36+00:00",
+  "parti": "2026-12-31T20:35:51+00:00"
  },
  {
   "url": "https://www.inli.fr/location-appartement-paris-75020/PRV-056216",
